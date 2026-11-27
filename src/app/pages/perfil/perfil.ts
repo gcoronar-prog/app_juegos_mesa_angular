@@ -9,6 +9,13 @@ import {
   Validators,
 } from '@angular/forms';
 
+/**
+ * funcion de validacion
+ * se encarga de validar que la fecha ingresada por el usuario
+ * se calcula si la fecha de nacimiento del usuario es mayor o igual a 13 años
+ * @param control - control de validacion
+ * @returns si el valor calculado es mayor a 13 muestra true sino da valor null
+ */
 function mayorDe13(control: AbstractControl): ValidationErrors | null {
   const hoy = new Date();
   const mes = String(hoy.getMonth() + 1).padStart(2, '0');
@@ -17,25 +24,46 @@ function mayorDe13(control: AbstractControl): ValidationErrors | null {
   return control.value && control.value > limite ? { menor13: true } : null;
 }
 
+/**
+ * Validador de contraseñas iguales
+ * @param form - formulario que contiene los valores de password y de repetir el password
+ * @returns - retorna true si los valores son diferentes y null si coinciden las contraseñas ingresadas
+ */
 function passwordIgual(form: AbstractControl): ValidationErrors | null {
   return form.get('password')?.value === form.get('repetir')?.value ? null : { diferentes: true };
 }
 
+/**
+ * Componente que controla el Perfil del usuario
+ * el usuario que inicia sesion puede modificar sus datos en esta parte
+ */
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-perfil',
   styleUrl: './perfil.scss',
   templateUrl: './perfil.html',
 })
+
+/**
+ * se inyectan las dependencias a servicios correspondientes
+ */
 export class Perfil {
   private auth = inject(Auth);
   private router = inject(Router);
   private fb = inject(FormBuilder);
 
+  /**
+   * actual - variable que almacena el usuario actual que inicia sesion
+   * editar - variable boolean que se mantiene en false, si es true se habilitan los campos de modificacion de datos
+   * mensaje - variable que esta vacia, cambia para mostrar confirmacion de cambios
+   */
   actual = this.auth.usuarios.find((u) => u.usuario === this.auth.sesion()?.usuario);
   editar = false;
   mensaje = '';
 
+  /**
+   * agrupacion de validadores
+   */
   form = this.fb.nonNullable.group(
     {
       nombre: [
@@ -72,6 +100,11 @@ export class Perfil {
     if (!this.actual) this.router.navigate(['/login']);
   }
 
+  /**
+   * funcion que valida si se ingresa un correo ya existente
+   * @param control - es el campo del correo ingresado por el usuario
+   * @returns - retorna true si el correo ingresado ya exixte en el sistema sino devuelve null
+   */
   private correoDeOtro(control: AbstractControl): ValidationErrors | null {
     const valor = String(control.value).trim().toLowerCase();
     return this.auth.usuarios.some((u) => u !== this.actual && u.correo === valor)
@@ -79,16 +112,29 @@ export class Perfil {
       : null;
   }
 
+  /**
+   * funcion que muestra error si los campos no cumplen los requisitos o son invalidos
+   * @param campo - corresponde a los campos de ingreso de datos
+   * @returns retorna true si los campos son invalidos.
+   */
   mostrarError(campo: string) {
     const control = this.form.get(campo);
     return control?.invalid && control.touched;
   }
 
+  /**
+   * funcion que modifica los datos
+   */
   modificarDatos() {
     this.editar = true;
     this.mensaje = '';
   }
 
+  /**
+   * Funcion para guardar los datos.
+   * si los datos del formulario son invalidos se termina de ejecutar la funcion y no guarda lo ingresado,
+   * mostrando los errores.
+   */
   guardarDatos() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();

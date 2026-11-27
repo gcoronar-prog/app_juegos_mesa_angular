@@ -4,6 +4,9 @@ import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { Compras } from '../../services/compras';
 
+/**
+ * Componente que regula los stocks de los productos ingresados en la capa de datos
+ */
 @Component({
   imports: [RouterLink],
   selector: 'app-producto',
@@ -11,18 +14,34 @@ import { Compras } from '../../services/compras';
   templateUrl: './producto.html',
 })
 export class Producto {
+  //inyeccion de servicios
   protected auth = inject(Auth);
   private compras = inject(Compras);
   private router = inject(Router);
 
+  /**
+   * id - variable que obtiene los datos de la URL*/
   id = input<string>();
+
+  /** producto - variable que contiene los datos de los productos por su id*/
+
   producto = computed(() => PRODUCTOS.find((p) => p.id === this.id()));
+
+  /** Indica si el producto se acaba de agregar al carrito, para mostrar el aviso.*/
   agregado = signal(false);
 
+  /**
+   * funcion que muestra si el producto se agotó
+   * @returns true si los productos tienen stock en 0
+   */
   agotado() {
     return this.compras.stockDisponible(this.producto()!.id) === 0;
   }
 
+  /**
+   * Funcion para agregar productos al carro
+   * @returns - si el usuario no esta con sesion iniciada se redirige a login.html
+   */
   agregar() {
     if (!this.auth.sesion()) {
       this.router.navigate(['/login']);

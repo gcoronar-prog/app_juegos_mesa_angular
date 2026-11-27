@@ -4,6 +4,12 @@ import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { Compras } from '../../services/compras';
 
+/**
+ * @description
+ * En este componente se dividen los productos de la capa de datos segun su categoria
+ * Categorias:tcg,rol,wargames y accesorios
+ *
+ */
 @Component({
   imports: [RouterLink],
   selector: 'app-categoria',
@@ -11,24 +17,51 @@ import { Compras } from '../../services/compras';
   templateUrl: './categoria.html',
 })
 export class Categoria {
+  /**
+   * Se llama a los servicios Auth, Router y Compras.
+   */
   protected auth = inject(Auth);
   private compras = inject(Compras);
   private router = inject(Router);
 
+  /**
+   * id de la categoria que se recibe desde la URL
+   */
   id = input<string>();
+
+  /**
+   * se filtran los productos de acuerdo a su id
+   * se calcula nuevamente el filtro de productos al cambiar la id
+   */
   productos = computed(() => PRODUCTOS.filter((p) => p.categoria === this.id()));
+
   agregado = signal('');
 
+  /**
+   * Se muestra si el producto esta agotado
+   * @param id - identificador de los productos
+   * @returns retorna true si el valor esta agotado
+   */
   productoAgotado(id: string) {
     return this.compras.stockDisponible(id) === 0;
   }
 
+  /**
+   * Se agrega al carro de compras el producto elegido por el usuario
+   * @param produ - Producto seleccionado por el usuario
+   *
+   */
   agregarProducto(produ: Producto) {
+    /**
+     * se identifica si se inicio sesión
+     * si no se inicia sesion redirige al pagina de login
+     */
     if (!this.auth.sesion()) {
       this.router.navigate(['/login']);
       return;
     }
-    if (this.productoAgotado(produ.id)) return;
+
+    if (this.productoAgotado(produ.id)) return; //detiene la función si esta el producto agotado
     this.compras.agregarProducto(produ);
     this.agregado.set(produ.id);
     setTimeout(() => this.agregado.set(''), 1000);

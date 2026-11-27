@@ -1,6 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+/**
+ * @description
+ * Componente que sirve para el menu desplegable de categorias de la tienda
+ * cada parte redirige a la seccion principal de la categoria
+ */
 @Component({
   imports: [RouterLink],
   selector: 'app-inicio',

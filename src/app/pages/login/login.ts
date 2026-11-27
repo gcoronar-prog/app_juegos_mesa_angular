@@ -1,7 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
+
+/**
+ * @description
+ * Componente encargado del manejo del formulario de inicio de sesion.
+ */
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -10,10 +15,16 @@ import { Auth } from '../../services/auth';
   templateUrl: './login.html',
 })
 export class Login {
+  /**
+   * Se inyectan las dependencias a los servicios correspondientes
+   */
   private auth = inject(Auth);
   private router = inject(Router);
   private fb = inject(FormBuilder);
 
+  /**
+   * Se utilizan los validators para marcar campos requeridos
+   */
   form = this.fb.nonNullable.group({
     correo: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
@@ -22,11 +33,21 @@ export class Login {
   c = this.form.controls;
   error = '';
 
+  /**
+   *
+   * @param campo - Es el campo de ingreso de los datos de usuarios, email y password.
+   * @returns - retorna true si el control de los campos es invalido
+   */
   mostrarError(campo: string) {
     const control = this.form.get(campo);
     return control?.invalid && control.touched;
   }
 
+  /**
+   * Se registra el ingreso del usuario
+   * si los datos de las credenciales no corresponden se detiene la ejecucion del metodo y marca los errores correspondientes
+   *
+   */
   ingresar() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
