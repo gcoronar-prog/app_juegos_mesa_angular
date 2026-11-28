@@ -14,9 +14,11 @@ import { Compras } from '../../services/compras';
   templateUrl: './producto.html',
 })
 export class Producto {
-  //inyeccion de servicios
+  /** Servicio de autenticación */
   protected auth = inject(Auth);
+  /** Servicio de compras */
   private compras = inject(Compras);
+  /** Servicio de rutas */
   private router = inject(Router);
 
   /**

@@ -11,6 +11,9 @@ import { Bodega } from './pages/bodega/bodega';
 import { Usuarios } from './pages/usuarios/usuarios';
 import { Producto } from './pages/producto/producto';
 
+/**
+ * @description rutas de paginas
+ */
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'login', component: Login },

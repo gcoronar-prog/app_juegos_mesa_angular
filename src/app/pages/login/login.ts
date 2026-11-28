@@ -16,10 +16,12 @@ import { Auth } from '../../services/auth';
 })
 export class Login {
   /**
-   * Se inyectan las dependencias a los servicios correspondientes
+   * Servicio de autenticación
    */
   private auth = inject(Auth);
+  /** Servicio de rutas */
   private router = inject(Router);
+  /** Constructor de formularios */
   private fb = inject(FormBuilder);
 
   /**

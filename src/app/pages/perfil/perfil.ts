@@ -48,8 +48,11 @@ function passwordIgual(form: AbstractControl): ValidationErrors | null {
  * se inyectan las dependencias a servicios correspondientes
  */
 export class Perfil {
+  /** Servicio de autenticación */
   private auth = inject(Auth);
+  /** Servicio de rutas */
   private router = inject(Router);
+  /** Constructor de formularios */
   private fb = inject(FormBuilder);
 
   /**

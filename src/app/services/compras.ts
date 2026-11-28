@@ -2,6 +2,9 @@ import { inject, Injectable } from '@angular/core';
 import { Auth } from './auth';
 import { Producto, PRODUCTOS } from '../data/productos';
 
+/**
+ * Interface de los productos que se almacenaran en el carrito
+ */
 export interface ItemCarrito {
   id: string;
   nombre: string;
@@ -9,28 +12,53 @@ export interface ItemCarrito {
   cantidad: number;
 }
 
+/**
+ * Interface para el historial de compra del usuario
+ */
 export interface Compra {
   fecha: string;
   productos: ItemCarrito[];
   total: number;
 }
 
+/**
+ * @description clase que almacena los datos necesarios para procesar las compras de productos,
+ * ademas de gestionar el carro de compras y el historial de compras
+ */
 @Injectable({ providedIn: 'root' })
 export class Compras {
+  /** Servicio de autenticación */
   private auth = inject(Auth);
 
+  /**
+   * Funcion para armar la clave de localStorage para los datos del usuario conectado,
+   * @param tipo Dato que se quiere guardar o leer 'carrito' o 'historial'.
+   * @returns La clave, por ejemplo 'carrito_cliente'.
+   */
   private claveUsuario(tipo: 'carrito' | 'historial') {
     return `${tipo}_${this.auth.sesion()?.usuario}`;
   }
 
+  /**
+   * Función para obtener el carrito del usuario
+   * @returns datos del carrito correspondiente al usuario conectado
+   */
   getCarrito(): ItemCarrito[] {
     return JSON.parse(localStorage.getItem(this.claveUsuario('carrito')) ?? '[]');
   }
 
+  /**
+   * Funcion que guarda los productos seleccionados por el usuario en localStorage
+   * @param carrito campo de productos
+   */
   guardarCarrito(carrito: ItemCarrito[]) {
     localStorage.setItem(this.claveUsuario('carrito'), JSON.stringify(carrito));
   }
 
+  /**
+   * Funcion para agregar productos al carro de compras
+   * @param produ campo de Producto con todos sus datos
+   */
   agregarProducto(produ: Producto) {
     const carrito = this.getCarrito();
     const item = carrito.find((i) => i.id === produ.id);
@@ -42,7 +70,13 @@ export class Compras {
     this.guardarCarrito(carrito);
   }
 
+  /**
+   * Funcion para realizar la compra de los productos del carro de compras
+   * @param carrito campo con productos del carro de compra
+   * @param total valor total de la compra
+   */
   realizarCompra(carrito: ItemCarrito[], total: number) {
+    // los datos de la compra se guardan en el historial de compras del usuario
     const historial = this.getHistorial();
     historial.push({ fecha: new Date().toLocaleDateString('es-CL'), productos: carrito, total });
     localStorage.setItem(this.claveUsuario('historial'), JSON.stringify(historial));
@@ -50,6 +84,10 @@ export class Compras {
     this.guardarCarrito([]);
   }
 
+  /**
+   * Funcion para que al quitar el stock desde el inventario no se pueda comprar el producto
+   * @param carrito campo con los datos de los Productos del carro de compras
+   */
   private quitarStock(carrito: ItemCarrito[]) {
     const stock: Record<string, number> = JSON.parse(localStorage.getItem('stock') ?? '{}');
     for (const item of carrito) {
@@ -59,11 +97,20 @@ export class Compras {
     localStorage.setItem('stock', JSON.stringify(stock));
   }
 
+  /**
+   * Funcion que obtiene las unidades disponibles de un producto
+   * @param id Identificador del producto.
+   * @returns Cantidad disponible o 0 si el producto no existe.
+   */
   stockDisponible(id: string): number {
     const stock: Record<string, number> = JSON.parse(localStorage.getItem('stock') ?? '{}');
     return stock[id] ?? PRODUCTOS.find((p) => p.id === id)?.stock ?? 0;
   }
 
+  /**
+   * Funcion para mostrar el historial de compras de cada usuario
+   * @returns se obtiene el historial de compras del usuario
+   */
   getHistorial() {
     return JSON.parse(localStorage.getItem(this.claveUsuario('historial')) ?? '[]');
   }

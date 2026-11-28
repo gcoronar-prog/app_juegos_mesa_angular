@@ -18,10 +18,12 @@ import { Compras } from '../../services/compras';
 })
 export class Categoria {
   /**
-   * Se llama a los servicios Auth, Router y Compras.
+   * Servicio de autenticación
    */
   protected auth = inject(Auth);
+  /** Servicio de compras */
   private compras = inject(Compras);
+  /** Servicio de rutas */
   private router = inject(Router);
 
   /**
