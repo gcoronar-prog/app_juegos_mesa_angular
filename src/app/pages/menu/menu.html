@@ -1,0 +1,57 @@
+<header>
+  <nav class="navbar navbar-expand-lg justify-content-end">
+    @if (sesion(); as s) {
+      @if (s.rol === 'admin') {
+        <a class="nav-link btn btn-primary" routerLink="/bodega">Bodega</a>
+        <a class="nav-link btn btn-primary" routerLink="/usuarios">Usuarios</a>
+      } @else {
+        <a class="nav-link btn btn-primary" routerLink="/carrito">Carrito Compras</a>
+        <a class="nav-link btn btn-primary" routerLink="/historial">Mis compras</a>
+      }
+      <a class="nav-link btn btn-primary" routerLink="/perfil">Mi perfil</a>
+      <button type="button" class="nav-link btn btn-primary" (click)="salir.emit()">
+        Cerrar sesión ({{ s.usuario }})
+      </button>
+    } @else {
+      <a id="loginBtn" class="nav-link btn btn-primary" routerLink="/login"> Iniciar sesión </a>
+      <a id="registroBtn" class="nav-link btn btn-primary" routerLink="/registro">Registrar</a>
+    }
+  </nav>
+
+  <img class="logo" src="img/escudo-logo2.jpg" alt="Calabozos Alcaloides logo" />
+  <h1>Calabozos Alcaloides</h1>
+  <div class="container">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <ul class="nav">
+          <li class="nav-item">
+            <a class="nav-link btn btn-primary" routerLink="/">Inicio</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              data-bs-toggle="dropdown"
+              href="#"
+              aria-expanded="false"
+              >Categorias</a
+            >
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item" routerLink="/categoria/tcg">Juegos de cartas</a>
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="/categoria/rol">Juegos de rol</a>
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="/categoria/wargames">Wargames y estrategia</a>
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="/categoria/accesorios">Accesorios</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>

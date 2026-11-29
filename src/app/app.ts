@@ -1,12 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { Auth } from './services/auth';
+import { Menu } from './pages/menu/menu';
 
 /**
  * Componente principal del sistema
  */
 @Component({
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, Menu],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

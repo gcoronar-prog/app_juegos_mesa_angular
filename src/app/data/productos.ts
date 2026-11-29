@@ -1,3 +1,4 @@
+/** Datos de productos */
 export interface Producto {
   /**
    * id del producto
