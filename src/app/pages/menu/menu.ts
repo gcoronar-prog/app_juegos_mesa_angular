@@ -14,6 +14,6 @@ export class Menu {
   /**Sesion de usuario, verifica que este el campo usuario y rol sino marca null */
   sesion = input<{ usuario: string; rol: string } | null>(null);
 
-  /** Cerrar el menu y volver al menu principal */
+  /** Evento que avisa al componente padre que el usuario presionó "Cerrar sesión". */
   salir = output();
 }
