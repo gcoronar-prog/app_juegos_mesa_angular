@@ -152,7 +152,8 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>Componente que maneja el crud de los productos, de momento guarda los datos en localStorage</p>
+                <p>Servicio que maneja el CRUD de los productos
+Se guardan en localStorage</p>
 
             </p>
 
@@ -255,15 +256,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="39"
-                                    class="link-to-prism">src/app/services/catalogo.ts:39</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="43"
+                                    class="link-to-prism">src/app/services/catalogo.ts:43</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Funcion que sirve para actualizar los datos de un producto existente en el sistema</p>
+                        <div class="io-description"><p>Funcion que sirve para actualizar la lista de productos
+se almacenan en localStorage</p>
 </div>
 
                             <div class="io-description">
@@ -324,8 +326,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="18"
-                                    class="link-to-prism">src/app/services/catalogo.ts:18</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="20"
+                                    class="link-to-prism">src/app/services/catalogo.ts:20</a></div>
                         </td>
                     </tr>
 
@@ -374,7 +376,7 @@
 
                         </div>
                             <div class="io-description">
-                                <p>true si encuentra el producto buscado tiene la misma id que el campo id:string</p>
+                                <p>el producto con su id, si no existe marca undefined</p>
 
                             </div>
                 </td>
@@ -401,8 +403,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="34"
-                                    class="link-to-prism">src/app/services/catalogo.ts:34</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="36"
+                                    class="link-to-prism">src/app/services/catalogo.ts:36</a></div>
                         </td>
                     </tr>
 
@@ -470,15 +472,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="25"
-                                    class="link-to-prism">src/app/services/catalogo.ts:25</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="27"
+                                    class="link-to-prism">src/app/services/catalogo.ts:27</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Funcion para guardar los productos nuevos creados por el administrador</p>
+                        <div class="io-description"><p>Funcion para agregar un producto nuevo</p>
 </div>
 
                             <div class="io-description">
@@ -557,7 +559,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/services/catalogo.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/catalogo.ts:12</a></div>
                         </td>
                     </tr>
 
@@ -580,7 +582,9 @@
 import { Producto, PRODUCTOS } from &#x27;../data/productos&#x27;;
 
 /**
- * Componente que maneja el crud de los productos, de momento guarda los datos en localStorage
+ * @description
+ * Servicio que maneja el CRUD de los productos
+ * Se guardan en localStorage
  */
 @Injectable({ providedIn: &#x27;root&#x27; })
 export class Catalogo {
@@ -591,13 +595,13 @@ export class Catalogo {
 
   /** Funcion para buscar el producto mediante su id
    * @param id - id del producto
-   * @returns true si encuentra el producto buscado tiene la misma id que el campo id:string
+   * @returns el producto con su id, si no existe marca undefined
    */
   buscar(id?: string) {
     return this.lista().find((p) &#x3D;&gt; p.id &#x3D;&#x3D;&#x3D; id);
   }
 
-  /** Funcion para guardar los productos nuevos creados por el administrador
+  /** Funcion para agregar un producto nuevo
    * @param producto Campo del producto a guardar
    */
   guardar(producto: Producto) {
@@ -613,7 +617,9 @@ export class Catalogo {
     this.actualizar(this.lista().filter((p) &#x3D;&gt; p.id !&#x3D;&#x3D; id));
   }
 
-  /**Funcion que sirve para actualizar los datos de un producto existente en el sistema */
+  /**Funcion que sirve para actualizar la lista de productos
+   * se almacenan en localStorage
+   */
   actualizar(lista: Producto[]) {
     this.lista.set(lista);
     localStorage.setItem(&#x27;productos&#x27;, JSON.stringify(lista));

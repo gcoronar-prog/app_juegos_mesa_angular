@@ -329,7 +329,7 @@
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>Sesion de usuario, verifica que este el campo usuario y rol sino marca null</p>
+                        <div class="io-description"><p>Sesion de usuario, sesion activa que entrega el componente padre</p>
 </div>
                     </td>
                 </tr>
@@ -383,7 +383,7 @@ import { RouterLink } from &#x27;@angular/router&#x27;;
   templateUrl: &#x27;./menu.html&#x27;,
 })
 export class Menu {
-  /**Sesion de usuario, verifica que este el campo usuario y rol sino marca null */
+  /**Sesion de usuario, sesion activa que entrega el componente padre*/
   sesion &#x3D; input&lt;{ usuario: string; rol: string } | null&gt;(null);
 
   /** Evento que avisa al componente padre que el usuario presionó &quot;Cerrar sesión&quot;. */

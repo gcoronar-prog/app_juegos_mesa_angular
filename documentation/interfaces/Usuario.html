@@ -661,7 +661,7 @@ export class Auth {
   usuarios: Usuario[] &#x3D; JSON.parse(localStorage.getItem(&#x27;usuarios&#x27;) ?? &#x27;null&#x27;) ?? USUARIOS;
 
   /**
-   * Guarda los usuarios que inician sesion en sessionStorage
+   * Sesión de usuario activa
    */
   sesion &#x3D; signal&lt;{ usuario: string; rol: string } | null&gt;(
     JSON.parse(sessionStorage.getItem(&#x27;sesion&#x27;) ?? &#x27;null&#x27;),
@@ -674,9 +674,7 @@ export class Auth {
    * @returns retorna true si coinciden los datos con el usuario registrado en el sistema
    */
   login(correo: string, password: string): boolean {
-    /**
-     * Busca al usuario y compara los campos con lo almacenado en localStorage
-     */
+    //Busca al usuario y compara los campos con lo almacenado en localStorage
     const encontrado &#x3D; this.usuarios.find(
       (u) &#x3D;&gt; u.correo &#x3D;&#x3D;&#x3D; correo.trim().toLowerCase() &amp;&amp; u.password &#x3D;&#x3D;&#x3D; password,
     );

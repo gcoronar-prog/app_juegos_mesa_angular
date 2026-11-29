@@ -724,7 +724,7 @@ Categorias:tcg,rol,wargames y accesorios</p>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>se filtran los productos de acuerdo a su id
+                    <div class="io-description"><p>Productos de la categoria indicada en la URL
 se calcula nuevamente el filtro de productos al cambiar la id</p>
 </div>
                 </td>
@@ -814,7 +814,7 @@ export class Categoria {
   id &#x3D; input&lt;string&gt;();
 
   /**
-   * se filtran los productos de acuerdo a su id
+   * Productos de la categoria indicada en la URL
    * se calcula nuevamente el filtro de productos al cambiar la id
    */
   productos &#x3D; computed(() &#x3D;&gt; this.catalogo.lista().filter((p) &#x3D;&gt; p.categoria &#x3D;&#x3D;&#x3D; this.id()));
@@ -839,9 +839,9 @@ export class Categoria {
    *
    */
   agregarProducto(produ: Producto) {
-    /**
-     * se identifica si se inicio sesión
-     * si no se inicia sesion redirige al pagina de login
+    /*
+     se identifica si se inicio sesión
+      si no se inicia sesion redirige al pagina de login
      */
     if (!this.auth.sesion()) {
       this.router.navigate([&#x27;/login&#x27;]);

@@ -410,7 +410,7 @@ utiliza el servicio de compras y finaliza la compra de los productos</p>
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>cambia la cantidad de stock del producto agregado al carro de compras</p>
+                        <div class="io-description"><p>cambia la cantidad de stock del producto alojado en el carro de compras</p>
 </div>
 
                             <div class="io-description">
@@ -491,6 +491,7 @@ utiliza el servicio de compras y finaliza la compra de los productos</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -505,6 +506,12 @@ utiliza el servicio de compras y finaliza la compra de los productos</p>
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>productos seleccionados por el usuario</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -593,7 +600,7 @@ utiliza el servicio de compras y finaliza la compra de los productos</p>
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>muestra si la cantidad de stock de un producto es mayor a la cantidad en inventario</p>
+                        <div class="io-description"><p>Indica si la cantidad deseada supera el stock disponible en la tienda</p>
 </div>
 
                             <div class="io-description">
@@ -605,6 +612,7 @@ utiliza el servicio de compras y finaliza la compra de los productos</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -619,6 +627,12 @@ utiliza el servicio de compras y finaliza la compra de los productos</p>
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>se obtiene el item que esta ingresado en el carro de compras</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -673,7 +687,7 @@ utiliza el servicio de compras y finaliza la compra de los productos</p>
 
                         </div>
                             <div class="io-description">
-                                <p>-se obtiene el monto total de las compras realizadas</p>
+                                <p>El total a pagar de los productos en el carrito de compras</p>
 
                             </div>
                 </td>
@@ -720,6 +734,7 @@ utiliza el servicio de compras y finaliza la compra de los productos</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -734,6 +749,12 @@ utiliza el servicio de compras y finaliza la compra de los productos</p>
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>se obtiene el item que esta ingresado en el carro de compras</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -864,7 +885,7 @@ utiliza el servicio de compras y finaliza la compra de los productos</p>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>pagado - tipo de dato para revisar que producto ya fue pagado por el usuario, si es falso no se ha realizado el pago.</p>
+                    <div class="io-description"><p>Indica que se realizo la compra, muestra el mensaje de pago exitoso</p>
 </div>
                 </td>
             </tr>
@@ -905,13 +926,13 @@ export class Carrito {
   carrito: ItemCarrito[] &#x3D; this.compras.getCarrito();
 
   /**
-   * pagado - tipo de dato para revisar que producto ya fue pagado por el usuario, si es falso no se ha realizado el pago.
+   * Indica que se realizo la compra, muestra el mensaje de pago exitoso
    */
   pagado &#x3D; false;
 
   /**
    * Calcula el total a pagar del carrito.
-   * @returns -se obtiene el monto total de las compras realizadas
+   * @returns El total a pagar de los productos en el carrito de compras
    */
   montoTotal() {
     return this.carrito.reduce((suma, i) &#x3D;&gt; suma + i.precio * (i.cantidad || 0), 0);
@@ -919,7 +940,7 @@ export class Carrito {
 
   /**
    * el metodo muestra el stock de los items disponibles
-   * @param - se obtiene el item que esta ingresado en el carro de compras
+   * @param item - se obtiene el item que esta ingresado en el carro de compras
    * @returns  - retorna el numero de stock de acuerdo al prodcucto encontrado
    */
   stock(item: ItemCarrito) {
@@ -927,8 +948,8 @@ export class Carrito {
   }
 
   /**
-   * muestra si la cantidad de stock de un producto es mayor a la cantidad en inventario
-   * @param  - se obtiene el item que esta ingresado en el carro de compras
+   * Indica si la cantidad deseada supera el stock disponible en la tienda
+   * @param item - se obtiene el item que esta ingresado en el carro de compras
    * @returns - devuelve true si el stock es menor que la cantidad elegida por el usuario
    */
   faltaStock(item: ItemCarrito) {
@@ -936,7 +957,7 @@ export class Carrito {
   }
 
   /**
-   * cambia la cantidad de stock del producto agregado al carro de compras
+   * cambia la cantidad de stock del producto alojado en el carro de compras
    * @param - productos seleccionados por el usuario
    */
   cambiarCantidad(item: ItemCarrito) {
@@ -946,7 +967,7 @@ export class Carrito {
 
   /**
    * El usuario elimina los productos seleccionados
-   * @param - productos seleccionados por el usuario
+   * @param item - productos seleccionados por el usuario
    */
   eliminarProducto(item: ItemCarrito) {
     this.carrito &#x3D; this.carrito.filter((i) &#x3D;&gt; i !&#x3D;&#x3D; item);

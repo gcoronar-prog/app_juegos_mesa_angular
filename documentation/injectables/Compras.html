@@ -474,8 +474,8 @@ ademas de gestionar el carro de compras y el historial de compras</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="127"
-                                    class="link-to-prism">src/app/services/compras.ts:127</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="128"
+                                    class="link-to-prism">src/app/services/compras.ts:128</a></div>
                         </td>
                     </tr>
 
@@ -593,8 +593,8 @@ ademas de gestionar el carro de compras y el historial de compras</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="105"
-                                    class="link-to-prism">src/app/services/compras.ts:105</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="106"
+                                    class="link-to-prism">src/app/services/compras.ts:106</a></div>
                         </td>
                     </tr>
 
@@ -667,8 +667,8 @@ ademas de gestionar el carro de compras y el historial de compras</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="89"
-                                    class="link-to-prism">src/app/services/compras.ts:89</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="90"
+                                    class="link-to-prism">src/app/services/compras.ts:90</a></div>
                         </td>
                     </tr>
 
@@ -731,7 +731,8 @@ ademas de gestionar el carro de compras y el historial de compras</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>true si la compra se realizó con exito. Marca false si un producto no tiene stock suficiente</p>
+
                             </div>
                 </td>
             </tr>
@@ -757,8 +758,8 @@ ademas de gestionar el carro de compras y el historial de compras</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="119"
-                                    class="link-to-prism">src/app/services/compras.ts:119</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="120"
+                                    class="link-to-prism">src/app/services/compras.ts:120</a></div>
                         </td>
                     </tr>
 
@@ -988,6 +989,7 @@ export class Compras {
    * Funcion para realizar la compra de los productos del carro de compras
    * @param carrito campo con productos del carro de compra
    * @param total valor total de la compra
+   * @returns true si la compra se realizó con exito. Marca false si un producto no tiene stock suficiente
    */
   realizarCompra(carrito: ItemCarrito[], total: number): boolean {
     if (carrito.some((i) &#x3D;&gt; i.cantidad &gt; this.stockDisponible(i.id))) return false;

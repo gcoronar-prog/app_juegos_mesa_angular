@@ -155,7 +155,7 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p>Componente que maneja los ocntroladores para recuperar la contraseña del usuario</p>
+        <p>Componente que maneja los controladores para recuperar la contraseña del usuario</p>
 
     </p>
 
@@ -370,10 +370,6 @@
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
 
                         </div>
-                            <div class="io-description">
-                                <p>termina la funcion si el campo es invalido</p>
-
-                            </div>
                 </td>
             </tr>
         </tbody>
@@ -623,7 +619,7 @@ import { RouterLink } from &#x27;@angular/router&#x27;;
 import { Auth } from &#x27;../../services/auth&#x27;;
 
 /**
- * Componente que maneja los ocntroladores para recuperar la contraseña del usuario
+ * Componente que maneja los controladores para recuperar la contraseña del usuario
  */
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -664,7 +660,7 @@ export class Recuperar {
 
   /**
    * funcion para recuperar la contraseña, enviando un mensaje de recuperacion al correo en forma de prueba solo muestra el mensaje
-   * @returns termina la funcion si el campo es invalido
+   *
    */
   recuperarPass() {
     if (this.form.invalid) {

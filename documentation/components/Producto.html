@@ -155,7 +155,7 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p>Componente que regula los stocks de los productos ingresados en la capa de datos</p>
+        <p>Página en la que se detalla un producto y permite agregarlo al carrito de compras</p>
 
     </p>
 
@@ -460,12 +460,6 @@
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
 
                         </div>
-                            <div class="io-description">
-                                <ul>
-<li>si el usuario no esta con sesion iniciada se redirige a login.html</li>
-</ul>
-
-                            </div>
                 </td>
             </tr>
         </tbody>
@@ -710,14 +704,14 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, computed, inject, input, signal } from &#x27;@angular/core&#x27;;
-import { PRODUCTOS } from &#x27;../../data/productos&#x27;;
 import { Router, RouterLink } from &#x27;@angular/router&#x27;;
 import { Auth } from &#x27;../../services/auth&#x27;;
 import { Compras } from &#x27;../../services/compras&#x27;;
 import { Catalogo } from &#x27;../../services/catalogo&#x27;;
 
 /**
- * @description Componente que regula los stocks de los productos ingresados en la capa de datos
+ * @description
+ * Página en la que se detalla un producto y permite agregarlo al carrito de compras
  */
 @Component({
   imports: [RouterLink],
@@ -757,7 +751,7 @@ export class Producto {
 
   /**
    * Funcion para agregar productos al carro
-   * @returns - si el usuario no esta con sesion iniciada se redirige a login.html
+   *
    */
   agregar() {
     if (!this.auth.sesion()) {

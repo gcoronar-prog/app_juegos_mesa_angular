@@ -155,7 +155,7 @@
         <h3>Description</h3>
     </p>
     <p class="comment">
-        <p> Funcion que permite la gestion de los usuarios por parte del administrador</p>
+        <p> Componente para la gestionar los usuarios. Habilitado para el usuario administrador</p>
 
     </p>
 
@@ -341,8 +341,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="37"
-                                    class="link-to-prism">src/app/pages/usuarios/usuarios.ts:37</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="38"
+                                    class="link-to-prism">src/app/pages/usuarios/usuarios.ts:38</a></div>
                         </td>
                     </tr>
 
@@ -415,8 +415,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="47"
-                                    class="link-to-prism">src/app/pages/usuarios/usuarios.ts:47</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="48"
+                                    class="link-to-prism">src/app/pages/usuarios/usuarios.ts:48</a></div>
                         </td>
                     </tr>
 
@@ -463,8 +463,7 @@
 
                         </div>
                             <div class="io-description">
-                                <p>si no se elimina el usuario se termina la ejecucion de la funcion</p>
-
+                                
                             </div>
                 </td>
             </tr>
@@ -490,8 +489,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="29"
-                                    class="link-to-prism">src/app/pages/usuarios/usuarios.ts:29</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="30"
+                                    class="link-to-prism">src/app/pages/usuarios/usuarios.ts:30</a></div>
                         </td>
                     </tr>
 
@@ -526,7 +525,7 @@
 
 
                                             <td>
-                                                    <p>Usuario que inicia sesion como Administrador</p>
+                                                    <p>Usuario de la tabla que se compara con el que inicia la sesión</p>
 
                                             </td>
                                         </tr>
@@ -577,7 +576,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/pages/usuarios/usuarios.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/pages/usuarios/usuarios.ts:19</a></div>
                         </td>
                     </tr>
 
@@ -614,7 +613,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/pages/usuarios/usuarios.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/pages/usuarios/usuarios.ts:23</a></div>
                         </td>
                     </tr>
 
@@ -638,7 +637,8 @@ import { FormsModule } from &#x27;@angular/forms&#x27;;
 import { Auth, Usuario } from &#x27;../../services/auth&#x27;;
 
 /**
- *  Funcion que permite la gestion de los usuarios por parte del administrador
+ * @description
+ *  Componente para la gestionar los usuarios. Habilitado para el usuario administrador
  */
 @Component({
   imports: [FormsModule],
@@ -658,7 +658,7 @@ export class Usuarios {
 
   /**
    * Funcion que sirve para mostrar al usuario que inicia sesion en el gestor de usuarios, impide que se elimine a si mismo
-   * @param u Usuario que inicia sesion como Administrador
+   * @param u Usuario de la tabla que se compara con el que inicia la sesión
    * @returns true si el usuario que inicia sesion es igual al nombrado en el frontend
    */
   userSelf(u: Usuario) {
@@ -677,7 +677,7 @@ export class Usuarios {
   /**
    * Funcion para eliminar a los usuarios que aparecen en la seccion de gestion de usuarios
    * @param u campo que obtiene el usuario
-   * @returns si no se elimina el usuario se termina la ejecucion de la funcion
+   *
    */
   eliminarUsuario(u: Usuario) {
     if (!confirm(&#x60;¿Eliminar usuario ${u.usuario}?&#x60;)) return;
