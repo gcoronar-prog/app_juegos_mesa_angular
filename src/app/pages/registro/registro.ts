@@ -13,7 +13,7 @@ import { Auth } from '../../services/auth';
  * se encarga de validar que la fecha ingresada por el usuario
  * se calcula si la fecha de nacimiento del usuario es mayor o igual a 13 años
  * @param control - control de validacion
- * @returns si el valor calculado es mayor a 13 muestra true sino da valor null
+ * @returns {menor13: true} si la persona tiene menos de 13 años, sino marca null
  */
 
 function mayorDe13(control: AbstractControl): ValidationErrors | null {
@@ -27,7 +27,7 @@ function mayorDe13(control: AbstractControl): ValidationErrors | null {
 /**
  * Validador de contraseñas iguales
  * @param form - formulario que contiene los valores de password y de repetir el password
- * @returns - retorna true si los valores son diferentes y null si coinciden las contraseñas ingresadas
+ * @returns {diferentes:true} si el valor no coinciden
  */
 function passwordIgual(form: AbstractControl): ValidationErrors | null {
   return form.get('password')?.value === form.get('repetir')?.value ? null : { diferentes: true };
@@ -90,7 +90,7 @@ export class Registro {
   /**
    * Funcion que identifica si el usuario ya existe en localStorage
    * @param campo se definen como usuario o correo para identificar el usuario repetido
-   * @returns true si el valor del campo esta repetido en el sistema
+   * @returns  true si existe un usuario con el mismo nomnbre
    */
   private userRepetido(campo: 'usuario' | 'correo') {
     return (control: AbstractControl): ValidationErrors | null => {
@@ -113,7 +113,7 @@ export class Registro {
 
   /**
    * Funcion que registra los campos del formulario y los guarda en localStorage
-   * @returns si el formulario tiene campos invalidos se termina la funcion sin registrar los campos en el sistema
+   * @description si el formulario tiene campos invalidos se termina la funcion sin registrar los campos en el sistema
    */
   registrar() {
     if (this.form.invalid) {

@@ -3,8 +3,7 @@ import { RouterLink } from '@angular/router';
 
 /**
  * @description
- * Componente que sirve para el menu desplegable de categorias de la tienda
- * cada parte redirige a la seccion principal de la categoria
+ * Página de incio que muestra las categorias de los productos
  */
 @Component({
   imports: [RouterLink],

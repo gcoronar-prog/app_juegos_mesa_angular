@@ -36,7 +36,7 @@ export class Categoria {
   id = input<string>();
 
   /**
-   * se filtran los productos de acuerdo a su id
+   * Productos de la categoria indicada en la URL
    * se calcula nuevamente el filtro de productos al cambiar la id
    */
   productos = computed(() => this.catalogo.lista().filter((p) => p.categoria === this.id()));
@@ -61,9 +61,9 @@ export class Categoria {
    *
    */
   agregarProducto(produ: Producto) {
-    /**
-     * se identifica si se inicio sesión
-     * si no se inicia sesion redirige al pagina de login
+    /*
+     se identifica si se inicio sesión
+      si no se inicia sesion redirige al pagina de login
      */
     if (!this.auth.sesion()) {
       this.router.navigate(['/login']);

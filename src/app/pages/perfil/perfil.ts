@@ -14,7 +14,7 @@ import {
  * se encarga de validar que la fecha ingresada por el usuario
  * se calcula si la fecha de nacimiento del usuario es mayor o igual a 13 años
  * @param control - control de validacion
- * @returns si el valor calculado es mayor a 13 muestra true sino da valor null
+ * @returns {menor13: true} si la persona tiene menos de 13 años, sino marca null
  */
 function mayorDe13(control: AbstractControl): ValidationErrors | null {
   const hoy = new Date();
@@ -27,7 +27,7 @@ function mayorDe13(control: AbstractControl): ValidationErrors | null {
 /**
  * Validador de contraseñas iguales
  * @param form - formulario que contiene los valores de password y de repetir el password
- * @returns - retorna true si los valores son diferentes y null si coinciden las contraseñas ingresadas
+ * @returns {diferentes:true} si el valor no coinciden
  */
 function passwordIgual(form: AbstractControl): ValidationErrors | null {
   return form.get('password')?.value === form.get('repetir')?.value ? null : { diferentes: true };
@@ -113,7 +113,7 @@ export class Perfil {
   /**
    * funcion que valida si se ingresa un correo ya existente
    * @param control - es el campo del correo ingresado por el usuario
-   * @returns - retorna true si el correo ingresado ya exixte en el sistema sino devuelve null
+   * @returns {repetido: true} si existe un usuario con el correo ingresado
    */
   private correoDeOtro(control: AbstractControl): ValidationErrors | null {
     const valor = String(control.value).trim().toLowerCase();
@@ -133,7 +133,7 @@ export class Perfil {
   }
 
   /**
-   * funcion que modifica los datos
+   * Habilita los campos del formulario para poder editarlos
    */
   modificarDatos() {
     this.editar = true;

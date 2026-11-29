@@ -3,7 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { Auth, Usuario } from '../../services/auth';
 
 /**
- *  Funcion que permite la gestion de los usuarios por parte del administrador
+ * @description
+ *  Componente para la gestionar los usuarios. Habilitado para el usuario administrador
  */
 @Component({
   imports: [FormsModule],
@@ -23,7 +24,7 @@ export class Usuarios {
 
   /**
    * Funcion que sirve para mostrar al usuario que inicia sesion en el gestor de usuarios, impide que se elimine a si mismo
-   * @param u Usuario que inicia sesion como Administrador
+   * @param u Usuario de la tabla que se compara con el que inicia la sesión
    * @returns true si el usuario que inicia sesion es igual al nombrado en el frontend
    */
   userSelf(u: Usuario) {
@@ -42,7 +43,7 @@ export class Usuarios {
   /**
    * Funcion para eliminar a los usuarios que aparecen en la seccion de gestion de usuarios
    * @param u campo que obtiene el usuario
-   * @returns si no se elimina el usuario se termina la ejecucion de la funcion
+   *
    */
   eliminarUsuario(u: Usuario) {
     if (!confirm(`¿Eliminar usuario ${u.usuario}?`)) return;

@@ -6,7 +6,8 @@ import { Compras } from '../../services/compras';
 import { Catalogo } from '../../services/catalogo';
 
 /**
- * @description Componente que regula los stocks de los productos ingresados en la capa de datos
+ * @description
+ * Página en la que se detalla un producto y permite agregarlo al carrito de compras
  */
 @Component({
   imports: [RouterLink],
@@ -46,7 +47,7 @@ export class Producto {
 
   /**
    * Funcion para agregar productos al carro
-   * @returns - si el usuario no esta con sesion iniciada se redirige a login.html
+   *
    */
   agregar() {
     if (!this.auth.sesion()) {

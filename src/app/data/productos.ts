@@ -10,7 +10,7 @@ export interface Producto {
   categoria: string;
   /** precio unitario del producto */
   precio: number;
-  /** precioantes del descuento aplicado al producto */
+  /** precio antes del descuento aplicado al producto */
   precioAnterior?: number;
   /** Porcentaje de descuento */
   descuento?: number;
@@ -22,7 +22,7 @@ export interface Producto {
   stock: number;
 }
 
-/** Arreglo con los datos de los productos predifinidos */
+/** Arreglo con los datos de los productos predefinidos */
 export const PRODUCTOS: Producto[] = [
   {
     id: 'booster-pokemon',

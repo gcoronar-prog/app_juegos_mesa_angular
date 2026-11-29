@@ -26,13 +26,13 @@ export class Carrito {
   carrito: ItemCarrito[] = this.compras.getCarrito();
 
   /**
-   * pagado - tipo de dato para revisar que producto ya fue pagado por el usuario, si es falso no se ha realizado el pago.
+   * Indica que se realizo la compra, muestra el mensaje de pago exitoso
    */
   pagado = false;
 
   /**
    * Calcula el total a pagar del carrito.
-   * @returns -se obtiene el monto total de las compras realizadas
+   * @returns El total a pagar de los productos en el carrito de compras
    */
   montoTotal() {
     return this.carrito.reduce((suma, i) => suma + i.precio * (i.cantidad || 0), 0);
@@ -40,7 +40,7 @@ export class Carrito {
 
   /**
    * el metodo muestra el stock de los items disponibles
-   * @param - se obtiene el item que esta ingresado en el carro de compras
+   * @param item - se obtiene el item que esta ingresado en el carro de compras
    * @returns  - retorna el numero de stock de acuerdo al prodcucto encontrado
    */
   stock(item: ItemCarrito) {
@@ -48,8 +48,8 @@ export class Carrito {
   }
 
   /**
-   * muestra si la cantidad de stock de un producto es mayor a la cantidad en inventario
-   * @param  - se obtiene el item que esta ingresado en el carro de compras
+   * Indica si la cantidad deseada supera el stock disponible en la tienda
+   * @param item - se obtiene el item que esta ingresado en el carro de compras
    * @returns - devuelve true si el stock es menor que la cantidad elegida por el usuario
    */
   faltaStock(item: ItemCarrito) {
@@ -57,7 +57,7 @@ export class Carrito {
   }
 
   /**
-   * cambia la cantidad de stock del producto agregado al carro de compras
+   * cambia la cantidad de stock del producto alojado en el carro de compras
    * @param - productos seleccionados por el usuario
    */
   cambiarCantidad(item: ItemCarrito) {
@@ -67,7 +67,7 @@ export class Carrito {
 
   /**
    * El usuario elimina los productos seleccionados
-   * @param - productos seleccionados por el usuario
+   * @param item - productos seleccionados por el usuario
    */
   eliminarProducto(item: ItemCarrito) {
     this.carrito = this.carrito.filter((i) => i !== item);

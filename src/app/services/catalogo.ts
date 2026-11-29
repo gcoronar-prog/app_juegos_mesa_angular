@@ -2,7 +2,9 @@ import { Injectable, signal } from '@angular/core';
 import { Producto, PRODUCTOS } from '../data/productos';
 
 /**
- * Componente que maneja el crud de los productos, de momento guarda los datos en localStorage
+ * @description
+ * Servicio que maneja el CRUD de los productos
+ * Se guardan en localStorage
  */
 @Injectable({ providedIn: 'root' })
 export class Catalogo {
@@ -13,13 +15,13 @@ export class Catalogo {
 
   /** Funcion para buscar el producto mediante su id
    * @param id - id del producto
-   * @returns true si encuentra el producto buscado tiene la misma id que el campo id:string
+   * @returns el producto con su id, si no existe marca undefined
    */
   buscar(id?: string) {
     return this.lista().find((p) => p.id === id);
   }
 
-  /** Funcion para guardar los productos nuevos creados por el administrador
+  /** Funcion para agregar un producto nuevo
    * @param producto Campo del producto a guardar
    */
   guardar(producto: Producto) {
@@ -35,7 +37,9 @@ export class Catalogo {
     this.actualizar(this.lista().filter((p) => p.id !== id));
   }
 
-  /**Funcion que sirve para actualizar los datos de un producto existente en el sistema */
+  /**Funcion que sirve para actualizar la lista de productos
+   * se almacenan en localStorage
+   */
   actualizar(lista: Producto[]) {
     this.lista.set(lista);
     localStorage.setItem('productos', JSON.stringify(lista));

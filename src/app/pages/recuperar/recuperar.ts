@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
 
 /**
- * Componente que maneja los ocntroladores para recuperar la contraseña del usuario
+ * Componente que maneja los controladores para recuperar la contraseña del usuario
  */
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -45,7 +45,7 @@ export class Recuperar {
 
   /**
    * funcion para recuperar la contraseña, enviando un mensaje de recuperacion al correo en forma de prueba solo muestra el mensaje
-   * @returns termina la funcion si el campo es invalido
+   *
    */
   recuperarPass() {
     if (this.form.invalid) {

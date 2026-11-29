@@ -1,0 +1,686 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>app-juegos-mesa documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">app-juegos-mesa documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content miscellaneous-variables">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Miscellaneous</li>
+  <li class="breadcrumb-item">Variables</li>
+</ol>
+
+<section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#appConfig" title="src/app/app.config.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>appConfig</b>&nbsp;&nbsp;&nbsp;(src/.../app.config.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#isAdmin" title="src/app/app.routes.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>isAdmin</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#logueado" title="src/app/app.routes.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>logueado</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#PRODUCTOS" title="src/app/data/productos.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>PRODUCTOS</b>&nbsp;&nbsp;&nbsp;(src/.../productos.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#routes" title="src/app/app.routes.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>routes</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#USUARIOS" title="src/app/services/auth.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>USUARIOS</b>&nbsp;&nbsp;&nbsp;(src/.../auth.ts)</span></a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <h3>src/app/app.config.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="appConfig"></a>
+                    <span class="name">
+                        <span ><b>appConfig</b></span>
+                        <a href="#appConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../components/App.html" target="_self" >ApplicationConfig</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes, withComponentInputBinding()),
+  ],
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>configuracion de la aplicacion</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.routes.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isAdmin"></a>
+                    <span class="name">
+                        <span ><b>isAdmin</b></span>
+                        <a href="#isAdmin"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>() &#x3D;&gt; inject(Auth).sesion()?.rol &#x3D;&#x3D;&#x3D; &#x27;admin&#x27; || inject(Router).parseUrl(&#x27;/&#x27;)</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Deja pasar solo al administrador sino manda al inicio</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="logueado"></a>
+                    <span class="name">
+                        <span ><b>logueado</b></span>
+                        <a href="#logueado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>() &#x3D;&gt; !!inject(Auth).sesion() || inject(Router).parseUrl(&#x27;/login&#x27;)</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Deja pasar solo con sesión iniciada sino manda a login</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routes"></a>
+                    <span class="name">
+                        <span ><b>routes</b></span>
+                        <a href="#routes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/router/Routes" target="_blank" >Routes</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  { path: &#x27;&#x27;, component: Inicio },
+  { path: &#x27;login&#x27;, component: Login },
+  { path: &#x27;registro&#x27;, component: Registro },
+  { path: &#x27;recuperar&#x27;, component: Recuperar },
+  { path: &#x27;perfil&#x27;, canActivate: [logueado], component: Perfil },
+  { path: &#x27;categoria/:id&#x27;, component: Categoria },
+  { path: &#x27;producto/:id&#x27;, component: Producto },
+  { path: &#x27;carrito&#x27;, canActivate: [logueado], component: Carrito },
+  { path: &#x27;historial&#x27;, canActivate: [logueado], component: Historial },
+  { path: &#x27;bodega&#x27;, canActivate: [isAdmin], component: Bodega },
+  { path: &#x27;usuarios&#x27;, canActivate: [isAdmin], component: Usuarios },
+  { path: &#x27;**&#x27;, redirectTo: &#x27;&#x27; },
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Rutas de las paginas de la aplicacion</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/data/productos.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="PRODUCTOS"></a>
+                    <span class="name">
+                        <span ><b>PRODUCTOS</b></span>
+                        <a href="#PRODUCTOS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Producto.html" target="_self" >Producto[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    id: &#x27;booster-pokemon&#x27;,
+    nombre: &#x27;Booster Pokémon&#x27;,
+    categoria: &#x27;tcg&#x27;,
+    precio: 4990,
+    imagen: &#x27;img/booster-pokemon-tcg.png&#x27;,
+    descripcion:
+      &#x27;Cada sobre de Pokémon Sword and Shield Lost Origin en Español contiene: 10 Cartas TCG Pokémon y un código para el juego on line.&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;tcg-lugia-ex&#x27;,
+    nombre: &#x27;POKEMON TCG LUGIA EX SPECIAL COLLECT ESPAÑOL&#x27;,
+    categoria: &#x27;tcg&#x27;,
+    precio: 33992,
+    precioAnterior: 39990,
+    descuento: 15,
+    imagen: &#x27;img/tcg-lugia-ex.webp&#x27;,
+    descripcion:
+      &#x27;La colección special Pokémon TCG: Lugia ex incluye: 1 tarjeta promocional de aluminio con Lugia ex 1 tarjeta de aluminio de gran tamaño con Lugia ex 6 paquetes de refuerzo de Pokémon TCG Una tarjeta con código para Pokémon TCG Live&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;booster-magic&#x27;,
+    nombre: &#x27;Booster Magic The Hobbit&#x27;,
+    categoria: &#x27;tcg&#x27;,
+    precio: 9990,
+    imagen: &#x27;img/booster-magic-hobbit.webp&#x27;,
+    descripcion:
+      &#x27;La aventura comienza más allá de la Comarca con The Hobbit\
+                  Play Booster. Cada sobre abre un nuevo sendero hacia\
+                  encuentros, personajes y tesoros inspirados en la legendaria\
+                  travesía de The Hobbit, llevando su épica directamente a tus\
+                  partidas de Magic: The Gathering. Características: Play\
+                  Booster de Magic: The Gathering inspirado en The Hobbit, con\
+                  cartas aleatorias para jugar, construir mazos y ampliar tu\
+                  colección. Especificaciones: Producto oficial de Magic: The\
+                  Gathering, formato Play Booster y edición en español (ESP).&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;carpeta-pokemon&#x27;,
+    nombre: &#x27;Carpeta 4 bolsillos Mega Charizard&#x27;,
+    categoria: &#x27;accesorios&#x27;,
+    precio: 12990,
+    imagen: &#x27;img/carpeta-4-bolsillos-mega-charizard-ultra-pro.jpg&#x27;,
+    descripcion:
+      &#x27;La carpeta 4-Pocket Portfolio para Pokémon presenta una\
+                  vibrante ilustración Mega Charizard Y en la portada y Mega\
+                  Charizard X en la contraportada. Permite almacenar y proteger\
+                  hasta 40 cartas tamaño estándar con carga simple o 80 cartas\
+                  con doble carga en páginas de polipropileno seguras para\
+                  archivo. Además, incluye espacio central para guardar hasta 4\
+                  cartas Pokémon de tamaño oversized.&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;torre-dados&#x27;,
+    nombre: &#x27;Torre de Dados a Color - Folded Space&#x27;,
+    categoria: &#x27;accesorios&#x27;,
+    precio: 11892,
+    precioAnterior: 13990,
+    descuento: 15,
+    imagen: &#x27;img/torre-de-dados-a-color-folded-space.jpg&#x27;,
+    descripcion:
+      &#x27; Las láminas impresas de Evacore son de doble cara, por lo que\
+                  puedes elegir qué lado usar en el exterior, ofreciendo dos\
+                  opciones de color diferentes para la torre terminada. Las\
+                  láminas también utilizan espuma azul marino, que combina muy\
+                  bien con el diseño de impresión a color. La Dice Tower v2 es\
+                  una excelente forma de probar nuestro material Evacore con\
+                  impresión a color y ver cómo se construye uno de nuestros\
+                  productos. El Evacore es suave al tacto, lo que lo hace ideal\
+                  para guardar componentes de juegos, además de permitir que la\
+                  torre de dados sea resistente y silenciosa al lanzar los\
+                  dados.&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;portamazo-azul-gamegenic&#x27;,
+    nombre: &#x27;Portamazo Bastion 100+ XL Azul GameGenic&#x27;,
+    categoria: &#x27;accesorios&#x27;,
+    precio: 11990,
+
+    imagen: &#x27;img/portamazo-bastion-100-xl-azul-gamegenic.jpg&#x27;,
+    descripcion:
+      &#x27;El modelo Bastion 100+ XL es una caja para mazos muy compacta\
+                  y resistente que protege más de 100 cartas en doble funda con\
+                  fundas interiores muy gruesas. Además, podrás ver la parte\
+                  superior de la carta Commander sin tener que abrir la caja\
+                  gracias a que está hecha de material translúcido y a la\
+                  posición de las solapas de cierre. Su mecanismo de cierre\
+                  innovador en un solo clic protege los mazos y, al mismo\
+                  tiempo, permite acceder fácilmente a las cartas.&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;dnd-inicio-caja&#x27;,
+    nombre: &#x27;Caja de inicio Dungeons &amp; Dragons&#x27;,
+    categoria: &#x27;rol&#x27;,
+    precio: 59990,
+    imagen: &#x27;img/caja-inicio-dnd.webp&#x27;,
+    descripcion:
+      &#x27;Abre las puertas a una nueva era de aventuras con Héroes de\
+                  las Tierras Fronterizas, una caja de inicio pensada para\
+                  descubrir Dungeons &amp; Dragons desde la mesa y comenzar a jugar\
+                  prácticamente desde el primer momento. Explora el Wilderness,\
+                  visita el Keep on the Borderlands y adéntrate en las\
+                  peligrosas Caves of Chaos mientras tu grupo decide qué lugares\
+                  explorar, qué desafíos enfrentar y cómo desarrollar su propia\
+                  aventura.&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;pathfinder-reglas&#x27;,
+    nombre: &#x27;Pathfinder Libro de reglas&#x27;,
+    categoria: &#x27;rol&#x27;,
+    precio: 42492,
+    precioAnterior: 49990,
+    descuento: 15,
+    imagen: &#x27;img/pathfinder-reglas.jpg&#x27;,
+    descripcion:
+      &#x27;Pathfinder dispondrá de una extensa línea de suplementos,\
+                  especialmente módulos y campañas de aventuras ambientados en\
+                  el fantástico mundo de Golarion.&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;dragonbane&#x27;,
+    nombre: &#x27;Dragonbane&#x27;,
+    categoria: &#x27;rol&#x27;,
+    precio: 42990,
+    imagen: &#x27;img/dragongane-caja.jpg&#x27;,
+    descripcion:
+      &#x27;Al principio de los tiempos el universo estaba gobernado por\
+                  dragones y demonios. Eran las fuerzas primordiales opuestas de\
+                  las que nació la materia primitiva que dio sentido al mundo.\
+                  Ley y orden contra caos y locura. Dragones contra demonios.\
+                  Dragonbane es un juego de rol clásico lleno de fantasía, magia\
+                  y misterios. Está diseñado desde cero para ofrecer aventuras\
+                  rápidas, emocionantes y muy fáciles de dirigir, con muy poco\
+                  tiempo de preparación. Dragonbane es un juego donde hay\
+                  espacio tanto para las risas como para combates brutales que\
+                  pongan a prueba a los aventureros más experimentados.&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;warhammer-aos&#x27;,
+    nombre: &#x27;Comienza aqui con Warhammer Age of Sigmar (ESP) Citadel&#x27;,
+    categoria: &#x27;wargames&#x27;,
+    precio: 18990,
+    imagen: &#x27;img/warhammer-aos.jpg&#x27;,
+    descripcion:
+      &#x27;Warhammer Age of Sigmar es un juego de guerra estratégico de\
+                  mesa lleno de acción. No importa con cuál de las muchas\
+                  facciones únicas de guerreros, monstruos y extrañas criaturas\
+                  elijas jugar, tendrás la oportunidad de hacerte con tu porción\
+                  de los casi infinitos Reinos Mortales. En medio del caos y las\
+                  batallas, coleccionarás, construirás y pintarás tu ejército en\
+                  constante crecimiento, ¡y luego jugarás partidas de infarto\
+                  contra otros fanáticos de Warhammer Age of Sigmar para ver\
+                  quién emerge victorioso! Esta revista te brindará la\
+                  información que necesitas para sumergirte en los extraños y\
+                  hermosos Reinos Mortales. ¡Tu aventura comienza aquí!\
+                  experimentados.&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;WH-Kill-Team&#x27;,
+    nombre: &#x27;Kill Team Starter Set (Español) Citadel&#x27;,
+    categoria: &#x27;wargames&#x27;,
+    precio: 90942,
+    precioAnterior: 106990,
+    descuento: 15,
+    imagen: &#x27;img/kill-team-starter-set-espanol-citadel.jpg&#x27;,
+    descripcion:
+      &#x27;Este set de inicio incluye todo lo que necesitan dos jugadores\
+                  para dar sus primeros pasos en Kill Team. Contiene dos equipos\
+                  de exterminio completos: los Marines Espaciales sobrehumanos\
+                  de los Ángeles de la Muerte y sus homólogos corruptos, los\
+                  inmundos Marines de la Plaga de la Guardia de la Muerte.\
+                  Además, con todas las demás herramientas y accesorios que\
+                  necesitas, y una serie de escenarios introductorios, puedes\
+                  familiarizarte con los conceptos básicos de las batallas\
+                  tácticas a la velocidad del rayo.&#x27;,
+    stock: 10,
+  },
+  {
+    id: &#x27;LOTR-Edoras-Citadel&#x27;,
+    nombre: &#x27;Lord of the Rings War Of The Rohirrim Battle Of Edoras Citadel&#x27;,
+    categoria: &#x27;wargames&#x27;,
+    precio: 212990,
+    imagen: &#x27;img/lord-of-the-rings-war-of-the-rohirrim-battle-of-edoras-citadel.jpg&#x27;,
+    descripcion:
+      &#x27;La Guerra de los Rohirrim – Batalla de Edoras es la forma\
+                  ideal de comenzar o continuar tus aventuras en la Tierra\
+                  Media. Toma el mando de los poderosos guerreros de Rohan o de\
+                  los amargados y agresivos miembros de la tribu de las colinas,\
+                  ambos liderados por héroes llenos de carácter, y recrea tus\
+                  escenas favoritas de El Señor de los Anillos: La Guerra de los\
+                  Rohirrim ™. Esta caja contiene 56 miniaturas divididas en dos\
+                  ejércitos equilibrados (uno del Bien y otro del Mal) y todo lo\
+                  que necesitas para jugar, incluido un manual de reglas, dados\
+                  y accesorios.&#x27;,
+    stock: 10,
+  },
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Arreglo con los datos de los productos predifinidos</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/services/auth.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="USUARIOS"></a>
+                    <span class="name">
+                        <span ><b>USUARIOS</b></span>
+                        <a href="#USUARIOS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Usuario.html" target="_self" >Usuario[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  { usuario: &#x27;admin&#x27;, correo: &#x27;admin@calabozos.cl&#x27;, password: &#x27;Admin123!&#x27;, rol: &#x27;admin&#x27; },
+  { usuario: &#x27;cliente&#x27;, correo: &#x27;cliente@calabozos.cl&#x27;, password: &#x27;Cliente123!&#x27;, rol: &#x27;cliente&#x27; },
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Datos de inicio de sesion de usuarios predefinidos</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'miscellaneous-variables';
+            var COMPODOC_CURRENT_PAGE_URL = 'variables.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

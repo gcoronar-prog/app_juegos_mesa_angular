@@ -85,6 +85,7 @@ export class Compras {
    * Funcion para realizar la compra de los productos del carro de compras
    * @param carrito campo con productos del carro de compra
    * @param total valor total de la compra
+   * @returns true si la compra se realizó con exito. Marca false si un producto no tiene stock suficiente
    */
   realizarCompra(carrito: ItemCarrito[], total: number): boolean {
     if (carrito.some((i) => i.cantidad > this.stockDisponible(i.id))) return false;
