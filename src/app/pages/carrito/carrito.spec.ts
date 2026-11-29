@@ -8,6 +8,15 @@ describe('Carrito', () => {
   let fixture: ComponentFixture<Carrito>;
 
   beforeEach(async () => {
+    localStorage.clear();
+    sessionStorage.setItem('sesion', JSON.stringify({ usuario: 'cliente', rol: 'cliente' }));
+    localStorage.setItem(
+      'carrito_cliente',
+      JSON.stringify([
+        { id: 'booster-pokemon', nombre: 'Booster Pokémon', precio: 4990, cantidad: 1 },
+      ]),
+    );
+
     await TestBed.configureTestingModule({
       imports: [Carrito],
       providers: [provideRouter(routes)],
@@ -18,7 +27,18 @@ describe('Carrito', () => {
     await fixture.whenStable();
   });
 
+  afterEach(() => sessionStorage.clear());
+
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('Actualiza el total al cambiar la cantidad', () => {
+    expect(component.montoTotal()).toBe(4990);
+
+    component.carrito[0].cantidad = 3;
+    component.cambiarCantidad(component.carrito[0]);
+
+    expect(component.montoTotal()).toBe(14970);
   });
 });

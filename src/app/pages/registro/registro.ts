@@ -48,6 +48,7 @@ export class Registro {
   /** Constructor de formularios */
   private fb = inject(FormBuilder);
 
+  /** mensaje que se mostrara al usuario */
   mensaje = '';
 
   /**
@@ -83,6 +84,7 @@ export class Registro {
     { validators: passwordIgual },
   );
 
+  /** variable que almacena los controles del formulario */
   c = this.form.controls;
 
   /**

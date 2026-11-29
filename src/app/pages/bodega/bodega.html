@@ -1,5 +1,110 @@
 <main class="container">
-  <h2>Inventario productos</h2>
+  <h2>Mantenedor de productos</h2>
+
+  @if (mensaje) {
+    <div id="mensajeProducto" class="alert alert-success" role="status">{{ mensaje }}</div>
+  }
+
+  <div class="border border-dark rounded p-4 my-4 text-start">
+    <h3 class="h5">{{ c.id.value ? 'Modificar producto' : 'Nuevo producto' }}</h3>
+    <form id="formProducto" class="row g-3" [formGroup]="form" (ngSubmit)="guardarProducto()">
+      <div class="col-12 col-md-6">
+        <label for="nombreProducto" class="form-label">Nombre</label>
+        <input
+          id="nombreProducto"
+          type="text"
+          class="form-control"
+          formControlName="nombre"
+          [class.is-invalid]="mostrarError('nombre')"
+        />
+        <div class="invalid-feedback">
+          @if (c.nombre.hasError('required')) {
+            El nombre es obligatorio.
+          } @else {
+            El nombre debe tener entre 3 y 80 caracteres.
+          }
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="categoriaProducto" class="form-label">Categoría</label>
+        <select
+          id="categoriaProducto"
+          class="form-select"
+          formControlName="categoria"
+          [class.is-invalid]="mostrarError('categoria')"
+        >
+          <option value="" disabled>Seleccione una categoría</option>
+          @for (cat of categorias; track cat.id) {
+            <option [value]="cat.id">{{ cat.nombre }}</option>
+          }
+        </select>
+        <div class="invalid-feedback">Seleccione una categoría.</div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3">
+        <label for="precioProducto" class="form-label">Precio</label>
+        <input
+          id="precioProducto"
+          type="number"
+          min="1"
+          class="form-control"
+          formControlName="precio"
+          [class.is-invalid]="mostrarError('precio')"
+        />
+        <div class="invalid-feedback">El precio debe ser un número entero mayor a 0.</div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3">
+        <label for="stockProducto" class="form-label">Stock</label>
+        <input
+          id="stockProducto"
+          type="number"
+          min="0"
+          class="form-control"
+          formControlName="stock"
+          [class.is-invalid]="mostrarError('stock')"
+        />
+        <div class="invalid-feedback">El stock debe ser un número entero mayor o igual a 0.</div>
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="imagenProducto" class="form-label">Imagen (ruta o URL)</label>
+        <input
+          id="imagenProducto"
+          type="text"
+          class="form-control"
+          placeholder="img/mi-producto.jpg"
+          formControlName="imagen"
+          [class.is-invalid]="mostrarError('imagen')"
+        />
+        <div class="invalid-feedback">La imagen es obligatoria.</div>
+      </div>
+      <div class="col-12">
+        <label for="descripcionProducto" class="form-label">Descripción</label>
+        <textarea
+          id="descripcionProducto"
+          rows="3"
+          class="form-control"
+          formControlName="descripcion"
+          [class.is-invalid]="mostrarError('descripcion')"
+        ></textarea>
+        <div class="invalid-feedback">
+          @if (c.descripcion.hasError('required')) {
+            La descripción es obligatoria.
+          } @else {
+            La descripción debe tener al menos 10 caracteres.
+          }
+        </div>
+      </div>
+      <div class="col-12 d-flex gap-2 justify-content-end">
+        <button type="button" class="btn btn-outline-secondary" (click)="cancelar()">
+          {{ c.id.value ? 'Cancelar' : 'Limpiar' }}
+        </button>
+        <button id="btnGuardarProducto" type="submit" class="btn btn-primary">
+          {{ c.id.value ? 'Guardar cambios' : 'Crear producto' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <h3 class="h5 text-start">Inventario</h3>
   @if (pocasUnidades().length > 0) {
     <div id="alertaStock" class="alert alert-warning text-start" role="alert">
       <strong>Atención: hay productos con poco stock</strong>
@@ -16,8 +121,10 @@
         <tr>
           <th>Producto</th>
           <th>Categoría</th>
+          <th>Precio</th>
           <th style="width: 110px">Stock</th>
           <th>Estado</th>
+          <th></th>
         </tr>
       </thead>
       <tbody id="tablaBodega">
@@ -25,6 +132,7 @@
           <tr>
             <td>{{ prod.nombre }}</td>
             <td>{{ prod.categoria }}</td>
+            <td>${{ prod.precio.toLocaleString('es-CL') }}</td>
             <td>
               <input
                 type="number"
@@ -44,11 +152,30 @@
                 <span class="badge text-bg-success">Disponible</span>
               }
             </td>
+            <td class="text-nowrap">
+              <button
+                class="btn btn-outline-primary btn-sm me-1"
+                (click)="editar(prod)"
+                [attr.aria-label]="'Modificar ' + prod.nombre"
+              >
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button
+                class="btn btn-outline-danger btn-sm"
+                (click)="eliminar(prod)"
+                [attr.aria-label]="'Eliminar ' + prod.nombre"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
           </tr>
         }
       </tbody>
     </table>
   </div>
+  @if (error) {
+    <div id="errorStock" class="alert alert-danger" role="alert">{{ error }}</div>
+  }
   @if (guardado) {
     <div id="stockGuardado" class="alert alert-success" role="status">
       Stock guardado correctamente.

@@ -1,14 +1,19 @@
 import { inject, Injectable } from '@angular/core';
 import { Auth } from './auth';
 import { Producto, PRODUCTOS } from '../data/productos';
+import { Catalogo } from './catalogo';
 
 /**
  * Interface de los productos que se almacenaran en el carrito
  */
 export interface ItemCarrito {
+  /** id del item del carro de compras */
   id: string;
+  /** nombre del producto agregado */
   nombre: string;
+  /** Precio del producto comprado */
   precio: number;
+  /** Cantidad de productos comprados */
   cantidad: number;
 }
 
@@ -16,8 +21,11 @@ export interface ItemCarrito {
  * Interface para el historial de compra del usuario
  */
 export interface Compra {
+  /** Fecha de la compra */
   fecha: string;
+  /** productos comprados */
   productos: ItemCarrito[];
+  /** cantidad total del precio de los productos */
   total: number;
 }
 
@@ -29,6 +37,9 @@ export interface Compra {
 export class Compras {
   /** Servicio de autenticación */
   private auth = inject(Auth);
+
+  /** Servicio de catalogo */
+  private catalogo = inject(Catalogo);
 
   /**
    * Funcion para armar la clave de localStorage para los datos del usuario conectado,
@@ -75,13 +86,16 @@ export class Compras {
    * @param carrito campo con productos del carro de compra
    * @param total valor total de la compra
    */
-  realizarCompra(carrito: ItemCarrito[], total: number) {
+  realizarCompra(carrito: ItemCarrito[], total: number): boolean {
+    if (carrito.some((i) => i.cantidad > this.stockDisponible(i.id))) return false;
     // los datos de la compra se guardan en el historial de compras del usuario
     const historial = this.getHistorial();
     historial.push({ fecha: new Date().toLocaleDateString('es-CL'), productos: carrito, total });
     localStorage.setItem(this.claveUsuario('historial'), JSON.stringify(historial));
     this.quitarStock(carrito);
     this.guardarCarrito([]);
+
+    return true;
   }
 
   /**
@@ -89,12 +103,12 @@ export class Compras {
    * @param carrito campo con los datos de los Productos del carro de compras
    */
   private quitarStock(carrito: ItemCarrito[]) {
-    const stock: Record<string, number> = JSON.parse(localStorage.getItem('stock') ?? '{}');
-    for (const item of carrito) {
-      const actual = stock[item.id] ?? PRODUCTOS.find((p) => p.id === item.id)?.stock ?? 0;
-      stock[item.id] = Math.max(0, actual - item.cantidad);
-    }
-    localStorage.setItem('stock', JSON.stringify(stock));
+    this.catalogo.actualizar(
+      this.catalogo.lista().map((p) => {
+        const item = carrito.find((i) => i.id === p.id);
+        return item ? { ...p, stock: Math.max(0, p.stock - item.cantidad) } : p;
+      }),
+    );
   }
 
   /**
@@ -103,8 +117,7 @@ export class Compras {
    * @returns Cantidad disponible o 0 si el producto no existe.
    */
   stockDisponible(id: string): number {
-    const stock: Record<string, number> = JSON.parse(localStorage.getItem('stock') ?? '{}');
-    return stock[id] ?? PRODUCTOS.find((p) => p.id === id)?.stock ?? 0;
+    return this.catalogo.buscar(id)?.stock ?? 0;
   }
 
   /**

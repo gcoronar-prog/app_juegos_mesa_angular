@@ -16,6 +16,9 @@ export class Usuarios {
    * Servicio de autenticación
    */
   protected auth = inject(Auth);
+  /**
+   * variable de mensaje para mostrar a usuarios
+   */
   mensaje = '';
 
   /**

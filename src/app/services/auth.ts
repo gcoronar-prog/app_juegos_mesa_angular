@@ -4,13 +4,23 @@ import { Injectable, signal } from '@angular/core';
  * Interface de datos del Usuario
  */
 export interface Usuario {
+  /**
+   * Nombre de usuario
+   */
   usuario: string;
+  /** Direccion de correo ingresada por el usuario */
   correo: string;
+  /** contraseña del usuario */
   password: string;
+  /** rol del usuario. Puede ser solo 'admin' o 'cliente' */
   rol: 'admin' | 'cliente';
+  /** Nombre propio del usuario */
   nombre?: string;
+  /** apellido del usuario */
   apellido?: string;
+  /** Fecha de nacimiento del usuario */
   fechaNacimiento?: string;
+  /** Direccion donde se despacharan los productos */
   direccion?: string;
 }
 

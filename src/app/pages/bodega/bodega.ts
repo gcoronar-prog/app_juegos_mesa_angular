@@ -1,61 +1,154 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { PRODUCTOS } from '../../data/productos';
-import { Producto } from '../producto/producto';
+import { Component, inject } from '@angular/core';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Producto } from '../../data/productos';
+import { Catalogo } from '../../services/catalogo';
 
 /**
  * @description
- * Este componente muestra la bodega/inventario de productos
- * solo el usuario con privilegios de administrador puede acceder a esta sección
+ * Mantenedor de productos y del inventario.
+ * Solo el administrador puede acceder: crea, modifica y elimina productos, y ajusta el stock.
  */
-
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, ReactiveFormsModule],
   selector: 'app-bodega',
   styleUrl: './bodega.scss',
   templateUrl: './bodega.html',
 })
-export class /**
- * @type stockMinimo - la cantidad minima de stock asignada antes de dar alerta de poco stock
- * @type inventario - Toma los datos almacenados de forma estatica en el archivo productos.ts
- * @type guardado - marca verdadero para definir en el codigo que se guardo la informacion del stock de los productos.
- */
-Bodega {
+export class Bodega {
+  /** Servicio con el catálogo de productos. */
+  private catalogo = inject(Catalogo);
+  /** Constructor de formularios reactivos. */
+  private fb = inject(FormBuilder);
+
+  /** Cantidad mínima de stock antes de mostrar la alerta de poco stock. */
   stockMinimo = 5;
-  inventario = PRODUCTOS;
+
+  /** Copia del catálogo que se edita en la tabla; se guarda al presionar "Guardar stock". */
+  inventario = structuredClone(this.catalogo.lista());
+
+  /** Indica si el stock se guardó correctamente. */
   guardado = false;
 
-  constructor() {
-    this.stockReemplazo();
-  }
+  /** Mensaje de error cuando algún stock no es válido. */
+  error = '';
+
+  /** Mensaje de confirmación al crear, modificar o eliminar un producto. */
+  mensaje = '';
+
+  /** Categorías disponibles para el selector del formulario. */
+  categorias = [
+    { id: 'tcg', nombre: 'Juegos de cartas' },
+    { id: 'rol', nombre: 'Juegos de rol' },
+    { id: 'wargames', nombre: 'Wargames y estrategia' },
+    { id: 'accesorios', nombre: 'Accesorios' },
+  ];
 
   /**
-   * metodo que reemplaza el stock existente por uno nuevo
-   * si un producto no tiene stock guardado, se queda con el valor de productos.ts
-   *
+   * Formulario para crear o modificar un producto.
+   * Si id está vacío se crea un producto nuevo; si tiene valor, se modifica ese producto.
    */
-  stockReemplazo() {
-    const stockGuardado: Record<string, number> = JSON.parse(localStorage.getItem('stock') ?? '{}');
-    for (const pro of this.inventario) {
-      pro.stock = stockGuardado[pro.id] ?? pro.stock;
-    }
+  form = this.fb.nonNullable.group({
+    id: [''],
+    nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(80)]],
+    categoria: ['', Validators.required],
+    precio: [0, [Validators.required, Validators.min(1), Validators.pattern(/^\d+$/)]],
+    stock: [0, [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
+    imagen: ['', Validators.required],
+    descripcion: ['', [Validators.required, Validators.minLength(10)]],
+  });
+
+  /** Acceso corto a los controles del formulario. */
+  c = this.form.controls;
+
+  /**
+   * Indica si un campo debe mostrarse con error.
+   * @param campo Nombre del control del formulario.
+   * @returns true si el campo es inválido y el usuario ya lo tocó.
+   */
+  mostrarError(campo: string) {
+    const control = this.form.get(campo);
+    return control?.invalid && control.touched;
   }
 
   /**
-   * Se buscan los productos con stock minimo.
-   * @returns - devuelve el inventario filtrando los datos que son menores o iguales al stock minimo declarado.
+   * Busca los productos con poco stock.
+   * @returns Los productos cuyo stock es menor o igual al stock mínimo.
    */
   pocasUnidades() {
     return this.inventario.filter((p) => p.stock <= this.stockMinimo);
   }
 
   /**
-   * guarda el stock nuevo en localStorage al marcar guardado como true
-   *
+   * Guarda el stock editado en la tabla, si todos los valores son enteros y no negativos.
    */
   guardarStock() {
-    const stock = Object.fromEntries(this.inventario.map((p) => [p.id, p.stock ?? 0]));
-    localStorage.setItem('stock', JSON.stringify(stock));
+    if (!this.inventario.every((p) => Number.isInteger(p.stock) && p.stock >= 0)) {
+      this.error = 'El stock debe ser un número entero mayor o igual a 0.';
+      this.guardado = false;
+      return;
+    }
+    this.error = '';
+    this.catalogo.actualizar(structuredClone(this.inventario));
     this.guardado = true;
+  }
+
+  /**
+   * Carga los datos de un producto en el formulario para modificarlo.
+   * @param p Producto que se quiere modificar.
+   */
+  editar(p: Producto) {
+    this.form.setValue({
+      id: p.id,
+      nombre: p.nombre,
+      categoria: p.categoria,
+      precio: p.precio,
+      stock: p.stock,
+      imagen: p.imagen,
+      descripcion: p.descripcion,
+    });
+    this.mensaje = '';
+  }
+
+  /**
+   * Limpia el formulario y vuelve al modo "crear producto".
+   */
+  cancelar() {
+    this.form.reset();
+  }
+
+  /**
+   * Crea o modifica un producto con los datos del formulario.
+   * Si el formulario es inválido, marca los errores y no guarda.
+   */
+  guardarProducto() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    const d = this.form.getRawValue();
+    const anterior = this.catalogo.buscar(d.id);
+    this.catalogo.guardar({
+      ...anterior, // conserva precioAnterior y descuento al modificar
+      ...d,
+      id: d.id || Date.now().toString(),
+      nombre: d.nombre.trim(),
+      imagen: d.imagen.trim(),
+      descripcion: d.descripcion.trim(),
+    });
+    this.inventario = structuredClone(this.catalogo.lista());
+    this.mensaje = `Producto ${d.nombre.trim()} ${anterior ? 'modificado' : 'creado'} correctamente.`;
+    this.form.reset();
+  }
+
+  /**
+   * Elimina un producto del catálogo, previa confirmación.
+   * @param p Producto que se quiere eliminar.
+   */
+  eliminar(p: Producto) {
+    if (!confirm(`¿Eliminar el producto ${p.nombre}?`)) return;
+    this.catalogo.eliminar(p.id);
+    this.inventario = structuredClone(this.catalogo.lista());
+    if (this.c.id.value === p.id) this.form.reset();
+    this.mensaje = `Producto ${p.nombre} eliminado.`;
   }
 }

@@ -3,6 +3,7 @@ import { Producto, PRODUCTOS } from '../../data/productos';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { Compras } from '../../services/compras';
+import { Catalogo } from '../../services/catalogo';
 
 /**
  * @description
@@ -26,6 +27,9 @@ export class Categoria {
   /** Servicio de rutas */
   private router = inject(Router);
 
+  /** Servicio del catalogo */
+  private catalogo = inject(Catalogo);
+
   /**
    * id de la categoria que se recibe desde la URL
    */
@@ -35,8 +39,11 @@ export class Categoria {
    * se filtran los productos de acuerdo a su id
    * se calcula nuevamente el filtro de productos al cambiar la id
    */
-  productos = computed(() => PRODUCTOS.filter((p) => p.categoria === this.id()));
+  productos = computed(() => this.catalogo.lista().filter((p) => p.categoria === this.id()));
 
+  /**
+   * Id del producto recién agregado para mostrar el aviso
+   */
   agregado = signal('');
 
   /**

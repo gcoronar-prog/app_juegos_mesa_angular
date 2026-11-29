@@ -32,11 +32,19 @@ export class Login {
     password: ['', Validators.required],
   });
 
+  /**
+   * variable que almacena los controles del formulario
+   */
+
   c = this.form.controls;
+  /**
+   * mensaje de error que se mostrara al usuario
+   */
+
   error = '';
 
   /**
-   *
+   * Función que indica si un campo debe mostrarse con error
    * @param campo - Es el campo de ingreso de los datos de usuarios, email y password.
    * @returns - retorna true si el control de los campos es invalido
    */

@@ -13,6 +13,9 @@ import { RouterLink } from '@angular/router';
   templateUrl: './inicio.html',
 })
 export class Inicio {
+  /**
+   * categorias para los productos
+   */
   categorias = [
     { id: 'tcg', nombre: 'Juegos de cartas', imagen: 'img/tcg.jpg' },
     { id: 'rol', nombre: 'Juegos de rol', imagen: 'img/rol.jpg' },

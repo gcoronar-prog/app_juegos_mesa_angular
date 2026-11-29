@@ -20,13 +20,18 @@ export class Carrito {
    */
   private compras = inject(Compras);
   /**
-   * @type carrito - se llama al metodo getCarrito() ubicado en el servicio de compras.ts
-   * @type  pagado - tipo de dato para revisar que producto ya fue pagado por el usuario, si es falso no se ha realizado el pago.
+   * carrito - se llama al metodo getCarrito() ubicado en el servicio de compras.ts
+   *
    */
   carrito: ItemCarrito[] = this.compras.getCarrito();
+
+  /**
+   * pagado - tipo de dato para revisar que producto ya fue pagado por el usuario, si es falso no se ha realizado el pago.
+   */
   pagado = false;
 
   /**
+   * Calcula el total a pagar del carrito.
    * @returns -se obtiene el monto total de las compras realizadas
    */
   montoTotal() {
@@ -70,7 +75,7 @@ export class Carrito {
   }
 
   /**
-   *
+   * Indica si algún producto supera el stock disponible.
    * @returns - retorna true si algun stock del carrito presenta falta de stock
    */
   faltantes() {
@@ -82,7 +87,7 @@ export class Carrito {
    * utiliza el servicio de compras y finaliza la compra de los productos
    */
   agregarCompra() {
-    this.compras.realizarCompra(this.carrito, this.montoTotal());
+    if (!this.compras.realizarCompra(this.carrito, this.montoTotal())) return;
     this.carrito = [];
     this.pagado = true;
   }

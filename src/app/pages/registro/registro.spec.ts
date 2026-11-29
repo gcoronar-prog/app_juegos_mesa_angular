@@ -19,6 +19,31 @@ describe('Registro', () => {
     component = fixture.componentInstance;
   });
 
+  it('No registra si las contraseñas son diferentes', () => {
+    component.form.setValue({
+      nombre: 'Ana',
+      apellido: 'Rojas',
+      fechaNacimiento: '1995-01-01',
+      usuario: 'arojas',
+      correo: 'ana@calabozos.cl',
+      password: 'Clave123',
+      repetir: 'Clave999',
+      direccion: '',
+    });
+    component.registrar();
+
+    expect(component.form.hasError('diferentes')).toBeTrue();
+    expect(TestBed.inject(Auth).usuarios.some((u) => u.usuario === 'arojas')).toBeFalse();
+  });
+
+  it('Rechaza a una persona menor de 13 años', () => {
+    const hace10 = new Date();
+    hace10.setFullYear(hace10.getFullYear() - 10);
+    component.c.fechaNacimiento.setValue(hace10.toISOString().slice(0, 10));
+
+    expect(component.c.fechaNacimiento.hasError('menor13')).toBeTrue();
+  });
+
   it('Registro de usuario con datos validos', () => {
     component.form.setValue({
       nombre: 'José',

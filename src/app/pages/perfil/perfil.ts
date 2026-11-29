@@ -43,10 +43,6 @@ function passwordIgual(form: AbstractControl): ValidationErrors | null {
   styleUrl: './perfil.scss',
   templateUrl: './perfil.html',
 })
-
-/**
- * se inyectan las dependencias a servicios correspondientes
- */
 export class Perfil {
   /** Servicio de autenticación */
   private auth = inject(Auth);
@@ -56,12 +52,17 @@ export class Perfil {
   private fb = inject(FormBuilder);
 
   /**
-   * actual - variable que almacena el usuario actual que inicia sesion
-   * editar - variable boolean que se mantiene en false, si es true se habilitan los campos de modificacion de datos
-   * mensaje - variable que esta vacia, cambia para mostrar confirmacion de cambios
+   * variable que almacena el usuario actual que inicia sesion
    */
   actual = this.auth.usuarios.find((u) => u.usuario === this.auth.sesion()?.usuario);
+
+  /**
+   * variable boolean que se mantiene en false, si es true se habilitan los campos de modificacion de datos
+   */
   editar = false;
+  /**
+   * variable que esta vacia, cambia para mostrar confirmacion de cambios
+   */
   mensaje = '';
 
   /**
@@ -97,8 +98,14 @@ export class Perfil {
     { validators: passwordIgual },
   );
 
+  /**
+   * variable de controles del formulario
+   */
   c = this.form.controls;
 
+  /**
+   * Si no hay sesión iniciada redirige al login
+   */
   constructor() {
     if (!this.actual) this.router.navigate(['/login']);
   }

@@ -13,8 +13,13 @@ import { Auth } from '../../services/auth';
   templateUrl: './recuperar.html',
 })
 export class Recuperar {
-  //inyeccion de dependencia a servicios
+  /**
+   * Servicio de autenticación
+   */
   private auth = inject(Auth);
+  /**
+   * Constructor de formularios
+   */
   private fb = inject(FormBuilder);
 
   /**
@@ -24,8 +29,18 @@ export class Recuperar {
     correo: ['', [Validators.required, Validators.email]],
   });
 
+  /**
+   * Variable de controles de formulario
+   */
   c = this.form.controls;
+  /**
+   * Variable de mensajes que se mostraran al usuario
+   */
   mensaje = '';
+
+  /**
+   * variable booleana para verificar coincidencias en localStorage
+   */
   existe = false;
 
   /**
@@ -38,11 +53,14 @@ export class Recuperar {
       return;
     }
     //el correo se formatea para que no existan espacios y este en minusculas
+
     const buscar = this.c.correo.value.trim().toLowerCase();
-    //valida que el correo exista en los registros
+    // valida que el correo exista en los registros
+
     this.existe = this.auth.usuarios.some((u) => u.correo === buscar);
 
-    // envia el mensaje de recuperacion de contraseña si es que existe el correo registrado en localStorage
+    //envia el mensaje de recuperacion de contraseña si es que existe el correo registrado en localStorage
+
     this.mensaje = this.existe
       ? `Se envio un enlace para recuperar su contraseña a ${buscar}`
       : 'No hay cuenta registrada con ese correo';
