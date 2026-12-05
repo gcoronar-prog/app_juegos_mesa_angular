@@ -7,9 +7,9 @@
       "precio": 1234,
       "precioAnterior": 39990,
       "descuento": 15,
-      "imagen": "img/tcg-lugia-ex.webp",
+      "imagen": "img/booster-pokemon-tcg.png",
       "descripcion": "Cada sobre de Pokémon Sword and Shield Lost Origin en Español contiene: 10 Cartas TCG Pokémon y un código para el juego on line.",
-      "stock": 10
+      "stock": 7
     },
     {
       "id": 2,
@@ -19,8 +19,8 @@
       "precioAnterior": 39990,
       "descuento": 15,
       "imagen": "img/tcg-lugia-ex.webp",
-      "descripcion": "Cada sobre de Pokémon Sword and Shield Lost Origin en Español contiene: 10 Cartas TCG Pokémon y un código para el juego on line.",
-      "stock": 10
+      "descripcion": "Mazo preconstruido Mega Lucario ex League Battle Deck,Listo para usar desde el primer momento,Cartas seleccionadas para juego competitivo,Producto oficial de Pokémon TCG",
+      "stock": 9
     },
     {
       "id": 3,

@@ -130,7 +130,7 @@ export class Bodega {
     this.catalogo.guardar({
       ...anterior, // conserva precioAnterior y descuento al modificar
       ...d,
-      id: d.id || Date.now(),
+      id: d.id || Math.max(0, ...this.catalogo.lista().map((p) => p.id)) + 1, // si no se asigna id el sistema genera la id correlativa
       nombre: d.nombre.trim(),
       imagen: d.imagen.trim(),
       descripcion: d.descripcion.trim(),

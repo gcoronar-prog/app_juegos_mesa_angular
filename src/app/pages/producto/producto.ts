@@ -38,10 +38,12 @@ export class Producto {
 
   /**
    * funcion que muestra si el producto se agotó
-   * @returns true si los productos tienen stock en 0
+   * @returns retorna true cuando el producto tiene stock 0
    */
   agotado() {
-    return this.compras.stockDisponible(this.producto()!.id) === 0;
+    const id = this.producto()!.id;
+    const itemAgregado = this.compras.getCarrito().find((i) => i.id === id)?.cantidad ?? 0;
+    return itemAgregado >= this.compras.stockDisponible(id);
   }
 
   /**

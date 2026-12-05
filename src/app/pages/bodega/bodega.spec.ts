@@ -12,8 +12,6 @@ describe('Bodega', () => {
   let catalogo: Catalogo;
 
   beforeEach(async () => {
-    localStorage.clear(); // cada prueba parte con el catálogo original
-
     await TestBed.configureTestingModule({
       imports: [Bodega],
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
@@ -22,11 +20,18 @@ describe('Bodega', () => {
     fixture = TestBed.createComponent(Bodega);
     component = fixture.componentInstance;
     catalogo = TestBed.inject(Catalogo);
+    catalogo.lista.set([
+      {
+        id: 1,
+        nombre: 'Booster Pokémon',
+        categoria: 'tcg',
+        precio: 4990,
+        imagen: 'img/booster-pokemon-tcg.png',
+        descripcion: 'Sobre de 10 cartas.',
+        stock: 10,
+      },
+    ]);
     await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
   });
 
   it('Crea un producto nuevo con datos válidos', () => {

@@ -49,10 +49,11 @@ export class Categoria {
   /**
    * Se muestra si el producto esta agotado
    * @param id - identificador de los productos
-   * @returns retorna true si el valor esta agotado
+   * @returns retorna true cuando el producto tiene stock 0
    */
   productoAgotado(id: number) {
-    return this.compras.stockDisponible(id) === 0;
+    const itemAgregado = this.compras.getCarrito().find((i) => i.id === id)?.cantidad ?? 0;
+    return itemAgregado >= this.compras.stockDisponible(id);
   }
 
   /**

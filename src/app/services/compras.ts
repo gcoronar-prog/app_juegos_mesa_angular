@@ -73,6 +73,7 @@ export class Compras {
   agregarProducto(produ: Producto) {
     const carrito = this.getCarrito();
     const item = carrito.find((i) => i.id === produ.id);
+    if ((item?.cantidad ?? 0) >= this.stockDisponible(produ.id)) return;
     if (item) {
       item.cantidad++;
     } else {
