@@ -28,10 +28,6 @@ export interface Usuario {
 }
 
 /**
- * Datos de inicio de sesion de usuarios predefinidos
- */
-
-/**
  * Clase para manejar la autenticacion de usuarios
  */
 @Injectable({ providedIn: 'root' })

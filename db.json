@@ -5,7 +5,11 @@
       "usuario": "admin",
       "correo": "admin@calabozos.cl",
       "password": "Admin123!",
-      "rol": "admin"
+      "rol": "admin",
+      "nombre": "Admin",
+      "apellido": "admin",
+      "fechaNacimiento": "1990-12-05",
+      "direccion": ""
     },
     {
       "id": 2,
@@ -13,6 +17,17 @@
       "correo": "cliente@calabozos.cl",
       "password": "Cliente123!",
       "rol": "cliente"
+    },
+    {
+      "usuario": "gcorona",
+      "correo": "gcorona@calabozos.cl",
+      "password": "User123!",
+      "nombre": "Gabriel",
+      "apellido": "Corona Rivas",
+      "fechaNacimiento": "1990-04-26",
+      "direccion": "",
+      "rol": "admin",
+      "id": 3
     }
   ],
   "productos": [
@@ -123,7 +138,7 @@
       "descuento": 15,
       "imagen": "img/kill-team-starter-set-espanol-citadel.jpg",
       "descripcion": "Este set de inicio incluye todo lo que necesitan dos jugadores para dar sus primeros pasos en Kill Team. Contiene dos equipos de exterminio completos: los Marines Espaciales sobrehumanos de los Ángeles de la Muerte y sus homólogos corruptos, los inmundos Marines de la Plaga de la Guardia de la Muerte. Además, con todas las demás herramientas y accesorios que necesitas, y una serie de escenarios introductorios, puedes familiarizarte con los conceptos básicos de las batallas tácticas a la velocidad del rayo.",
-      "stock": 10
+      "stock": 4
     },
     {
       "id": 13,
@@ -132,7 +147,7 @@
       "precio": 212990,
       "imagen": "img/lord-of-the-rings-war-of-the-rohirrim-battle-of-edoras-citadel.jpg",
       "descripcion": "La Guerra de los Rohirrim – Batalla de Edoras es la forma ideal de comenzar o continuar tus aventuras en la Tierra Media. Toma el mando de los poderosos guerreros de Rohan o de los amargados y agresivos miembros de la tribu de las colinas, ambos liderados por héroes llenos de carácter, y recrea tus escenas favoritas de El Señor de los Anillos: La Guerra de los Rohirrim ™. Esta caja contiene 56 miniaturas divididas en dos ejércitos equilibrados (uno del Bien y otro del Mal) y todo lo que necesitas para jugar, incluido un manual de reglas, dados y accesorios.",
-      "stock": 10
+      "stock": 9
     }
   ]
 }
