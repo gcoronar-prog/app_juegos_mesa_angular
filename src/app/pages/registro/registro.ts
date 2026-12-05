@@ -55,8 +55,8 @@ export class Registro {
    * Validaciones de grupo de los campos del formulario
    *  nombre y apellido tienen los mismos validadores, para que sean datos requeridos y que sean solo texto
    * fechaNacimiento cuenta con validador de requerido y el calculo para aceptar fechas de nacimiento de hacer 13 años
-   * usuario valida que sea requerido y que no este repetido en el localStorage
-   * correo valida que el correo sea requerido, que tenga el formato de email y que no este repetido el correo en el localStorage
+   * usuario valida que sea requerido y que no este repetido en el json-server
+   * correo valida que el correo sea requerido, que tenga el formato de email y que no este repetido el correo en el json-server
    * password el valor de password debe ser requerido, tener una cantidad minima de 6 caracteres y un maximo de 18.
    * repetir valida que la contraseña repetida sea requerida
    * direccion no tiene validadores porque es un valor opcional
@@ -88,14 +88,14 @@ export class Registro {
   c = this.form.controls;
 
   /**
-   * Funcion que identifica si el usuario ya existe en localStorage
+   * Funcion que identifica si el usuario ya existe en json-server
    * @param campo se definen como usuario o correo para identificar el usuario repetido
    * @returns  true si existe un usuario con el mismo nomnbre
    */
   private userRepetido(campo: 'usuario' | 'correo') {
     return (control: AbstractControl): ValidationErrors | null => {
       const valor = String(control.value).trim().toLowerCase();
-      return this.auth.usuarios.some((u) => u[campo].toLowerCase() === valor)
+      return this.auth.usuarios().some((u) => u[campo].toLowerCase() === valor)
         ? { repetido: true }
         : null;
     };
@@ -112,7 +112,7 @@ export class Registro {
   }
 
   /**
-   * Funcion que registra los campos del formulario y los guarda en localStorage
+   * Funcion que registra los campos del formulario y los guarda en json-server
    * @description si el formulario tiene campos invalidos se termina la funcion sin registrar los campos en el sistema
    */
   registrar() {

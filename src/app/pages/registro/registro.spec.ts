@@ -3,6 +3,8 @@ import { Registro } from './registro';
 import { provideRouter } from '@angular/router';
 import { routes } from '../../app.routes';
 import { Auth } from '../../services/auth';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('Registro', () => {
   let component: Registro;
@@ -12,7 +14,7 @@ describe('Registro', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Registro],
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Registro);
@@ -33,7 +35,11 @@ describe('Registro', () => {
     component.registrar();
 
     expect(component.form.hasError('diferentes')).toBeTrue();
-    expect(TestBed.inject(Auth).usuarios.some((u) => u.usuario === 'arojas')).toBeFalse();
+    expect(
+      TestBed.inject(Auth)
+        .usuarios()
+        .some((u) => u.usuario === 'arojas'),
+    ).toBeFalse();
   });
 
   it('Rechaza a una persona menor de 13 años', () => {
@@ -63,7 +69,7 @@ describe('Registro', () => {
     fixture.detectChanges();
 
     const auth = TestBed.inject(Auth);
-    const nuevoUsuario = auth.usuarios.find((u) => u.usuario === 'jsoto');
+    const nuevoUsuario = auth.usuarios().find((u) => u.usuario === 'jsoto');
     expect(nuevoUsuario).toBeDefined();
     expect(nuevoUsuario?.correo).toBe('jose@calabozos.cl');
     expect(nuevoUsuario?.rol).toBe('cliente');

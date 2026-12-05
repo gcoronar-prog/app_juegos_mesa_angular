@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { Auth } from '../../services/auth';
 import { Router } from '@angular/router';
 import {
@@ -54,7 +54,9 @@ export class Perfil {
   /**
    * variable que almacena el usuario actual que inicia sesion
    */
-  actual = this.auth.usuarios.find((u) => u.usuario === this.auth.sesion()?.usuario);
+  actual = computed(() =>
+    this.auth.usuarios().find((u) => u.usuario === this.auth.sesion()?.usuario),
+  );
 
   /**
    * variable boolean que se mantiene en false, si es true se habilitan los campos de modificacion de datos
@@ -71,20 +73,20 @@ export class Perfil {
   form = this.fb.nonNullable.group(
     {
       nombre: [
-        this.actual?.nombre ?? '',
+        this.actual()?.nombre ?? '',
         [Validators.required, Validators.pattern(/^\p{L}+([ '-]\p{L}+)*$/u)],
       ],
       apellido: [
-        this.actual?.apellido ?? '',
+        this.actual()?.apellido ?? '',
         [Validators.required, Validators.pattern(/^\p{L}+([ '-]\p{L}+)*$/u)],
       ],
-      fechaNacimiento: [this.actual?.fechaNacimiento ?? '', [Validators.required, mayorDe13]],
+      fechaNacimiento: [this.actual()?.fechaNacimiento ?? '', [Validators.required, mayorDe13]],
       correo: [
-        this.actual?.correo ?? '',
+        this.actual()?.correo ?? '',
         [Validators.required, Validators.email, this.correoDeOtro.bind(this)],
       ],
       password: [
-        this.actual?.password ?? '',
+        this.actual()?.password ?? '',
         [
           Validators.required,
           Validators.minLength(6),
@@ -92,8 +94,8 @@ export class Perfil {
           Validators.pattern(/^(?=.*\d)(?=.*\p{Lu}).+$/u),
         ],
       ],
-      repetir: [this.actual?.password ?? '', Validators.required],
-      direccion: [this.actual?.direccion ?? ''],
+      repetir: [this.actual()?.password ?? '', Validators.required],
+      direccion: [this.actual()?.direccion ?? ''],
     },
     { validators: passwordIgual },
   );
@@ -107,7 +109,11 @@ export class Perfil {
    * Si no hay sesión iniciada redirige al login
    */
   constructor() {
-    if (!this.actual) this.router.navigate(['/login']);
+    // con F5 los usuarios llegan después del GET: llena el formulario cuando estén
+    effect(() => {
+      const u = this.actual();
+      if (u) this.form.patchValue({ ...u, repetir: u.password });
+    });
   }
 
   /**
@@ -117,7 +123,7 @@ export class Perfil {
    */
   private correoDeOtro(control: AbstractControl): ValidationErrors | null {
     const valor = String(control.value).trim().toLowerCase();
-    return this.auth.usuarios.some((u) => u !== this.actual && u.correo === valor)
+    return this.auth.usuarios().some((u) => u.id !== this.actual()?.id && u.correo === valor)
       ? { repetido: true }
       : null;
   }
@@ -151,7 +157,8 @@ export class Perfil {
       return;
     }
     const d = this.form.getRawValue();
-    Object.assign(this.actual!, {
+    this.auth.guardarUsuario({
+      ...this.actual()!,
       nombre: d.nombre.trim(),
       apellido: d.apellido.trim(),
       fechaNacimiento: d.fechaNacimiento,
@@ -159,7 +166,7 @@ export class Perfil {
       password: d.password,
       direccion: d.direccion.trim(),
     });
-    this.auth.guardarUsuario();
+
     this.editar = false;
     this.mensaje = 'Datos guardados correctamente';
   }

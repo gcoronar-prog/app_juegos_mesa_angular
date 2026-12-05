@@ -1,9 +1,12 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
+import { JsonService } from '../json-service';
 
 /**
  * Interface de datos del Usuario
  */
 export interface Usuario {
+  /** ID del usuario*/
+  id: number;
   /**
    * Nombre de usuario
    */
@@ -27,20 +30,19 @@ export interface Usuario {
 /**
  * Datos de inicio de sesion de usuarios predefinidos
  */
-const USUARIOS: Usuario[] = [
-  { usuario: 'admin', correo: 'admin@calabozos.cl', password: 'Admin123!', rol: 'admin' },
-  { usuario: 'cliente', correo: 'cliente@calabozos.cl', password: 'Cliente123!', rol: 'cliente' },
-];
 
 /**
  * Clase para manejar la autenticacion de usuarios
  */
 @Injectable({ providedIn: 'root' })
 export class Auth {
+  /** Inyección del servicio JsonService */
+  private api = inject(JsonService);
+
   /**
-   * Guarda los usuarios registrados en localStorage
+   * Usuarios cargados desde json-server
    */
-  usuarios: Usuario[] = JSON.parse(localStorage.getItem('usuarios') ?? 'null') ?? USUARIOS;
+  usuarios = signal<Usuario[]>([]);
 
   /**
    * Sesión de usuario activa
@@ -49,6 +51,13 @@ export class Auth {
     JSON.parse(sessionStorage.getItem('sesion') ?? 'null'),
   );
 
+  constructor() {
+    this.api.getUsers().subscribe({
+      next: (usuarios) => this.usuarios.set(usuarios),
+      error: () => this.errorServer(),
+    });
+  }
+
   /**
    * Funcion de inicio de sesion de usuarios
    * @param correo campo de correo electronico del usuario
@@ -56,8 +65,8 @@ export class Auth {
    * @returns retorna true si coinciden los datos con el usuario registrado en el sistema
    */
   login(correo: string, password: string): boolean {
-    //Busca al usuario y compara los campos con lo almacenado en localStorage
-    const encontrado = this.usuarios.find(
+    //Busca al usuario y compara los campos con lo almacenado en json-server
+    const encontrado = this.usuarios().find(
       (u) => u.correo === correo.trim().toLowerCase() && u.password === password,
     );
     // si no se encuentra el usuario retorna false y termina la ejecucion de la funcion
@@ -70,19 +79,37 @@ export class Auth {
   }
 
   /**
-   * Funcion de registrar al usuario para guardarlo en localStorage
+   * Funcion de registrar al usuario para guardarlo en json-server
    * @param nuevo campo de Usuario con todos sus datos
    */
-  registrar(nuevo: Usuario) {
-    this.usuarios.push(nuevo);
-    this.guardarUsuario();
+  registrar(nuevo: Omit<Usuario, 'id'>) {
+    const usuario = { ...nuevo, id: Math.max(0, ...this.usuarios().map((u) => u.id)) + 1 };
+    this.usuarios.update((lista) => [...lista, usuario]);
+    this.api.insertUsers(usuario).subscribe({ error: () => this.errorServer() });
   }
 
   /**
-   * Funcion para guardar los datos del usuario en localStorage
+   * Funcion para guardar los datos del usuario en json-server
    */
-  guardarUsuario() {
-    localStorage.setItem('usuarios', JSON.stringify(this.usuarios));
+  guardarUsuario(usuario: Usuario) {
+    this.usuarios.update((lista) => lista.map((u) => (u.id === usuario.id ? usuario : u)));
+    this.api.editUsers(usuario).subscribe({ error: () => this.errorServer() });
+  }
+
+  /**
+   * FUncion para eliminar al usuario
+   * @param id identificador del usuario
+   */
+  eliminarUsuario(id: number) {
+    this.usuarios.update((lista) => lista.filter((u) => u.id !== id));
+    this.api.deleteUsers(id).subscribe({ error: () => this.errorServer() });
+  }
+
+  /**
+   * mensaje de error de conexion con el servidor
+   */
+  private errorServer() {
+    alert('Error al conectar con el servidor');
   }
 
   /**

@@ -1,4 +1,20 @@
 {
+  "usuarios": [
+    {
+      "id": 1,
+      "usuario": "admin",
+      "correo": "admin@calabozos.cl",
+      "password": "Admin123!",
+      "rol": "admin"
+    },
+    {
+      "id": 2,
+      "usuario": "cliente",
+      "correo": "cliente@calabozos.cl",
+      "password": "Cliente123!",
+      "rol": "cliente"
+    }
+  ],
   "productos": [
     {
       "id": 1,
@@ -19,7 +35,7 @@
       "precioAnterior": 39990,
       "descuento": 15,
       "imagen": "img/tcg-lugia-ex.webp",
-      "descripcion": "Mazo preconstruido Mega Lucario ex League Battle Deck,Listo para usar desde el primer momento,Cartas seleccionadas para juego competitivo,Producto oficial de Pokémon TCG",
+      "descripcion": "Mazo preconstruido Lugia ex League Battle Deck,Listo para usar desde el primer momento,Cartas seleccionadas para juego competitivo,Producto oficial de Pokémon TCG",
       "stock": 9
     },
     {

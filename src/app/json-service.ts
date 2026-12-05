@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Producto } from './data/productos';
+import { Usuario } from './services/auth';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -11,6 +12,7 @@ export class JsonService {
   private http = inject(HttpClient); //Inyeccion del servicio HttpCLient
   // Variable que contiene la URL de la API para los productos
   private apiURL = 'http://localhost:3000/productos';
+  private apiURLUsers = 'http://localhost:3000/usuarios';
 
   /**
    * Funcion pra obtener los datos de los productos desde la API
@@ -45,5 +47,40 @@ export class JsonService {
    */
   deleteProducto(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiURL}/${id}`);
+  }
+
+  /**
+   * Función para obtener los usuarios de la API
+   * @returns lista de usuarios
+   */
+  getUsers(): Observable<Usuario[]> {
+    return this.http.get<Usuario[]>(this.apiURLUsers);
+  }
+
+  /**
+   * Función para insertar usuario
+   * @param usuario
+   * @returns Usuario insertado
+   */
+  insertUsers(usuario: Usuario): Observable<Usuario> {
+    return this.http.post<Usuario>(this.apiURLUsers, usuario);
+  }
+
+  /**
+   * Función para modificar datos del usuario
+   * @param usuario
+   * @returns Usuario con datos modificados
+   */
+  editUsers(usuario: Usuario): Observable<Usuario> {
+    return this.http.put<Usuario>(`${this.apiURLUsers}/${usuario.id}`, usuario);
+  }
+
+  /**
+   * Funcion para eliminar un usuario
+   * @param id identificador del usuario
+   * @returns confirmacion del usuario eliminado
+   */
+  deleteUsers(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiURLUsers}/${id}`);
   }
 }

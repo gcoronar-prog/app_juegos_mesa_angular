@@ -15,7 +15,7 @@
         </tr>
       </thead>
       <tbody id="tablaUsuarios">
-        @for (u of auth.usuarios; track u.usuario) {
+        @for (u of auth.usuarios(); track u.id) {
           <tr>
             <td>
               {{ u.usuario }}

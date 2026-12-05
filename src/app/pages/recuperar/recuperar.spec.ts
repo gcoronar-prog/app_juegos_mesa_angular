@@ -2,6 +2,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Recuperar } from './recuperar';
 import { provideRouter } from '@angular/router';
 import { routes } from '../../app.routes';
+import { Auth } from '../../services/auth';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('Recuperar', () => {
   let component: Recuperar;
@@ -11,9 +14,18 @@ describe('Recuperar', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Recuperar],
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
+    TestBed.inject(Auth).usuarios.set([
+      {
+        id: 2,
+        usuario: 'cliente',
+        correo: 'cliente@calabozos.cl',
+        password: 'Cliente123!',
+        rol: 'cliente',
+      },
+    ]);
     fixture = TestBed.createComponent(Recuperar);
     component = fixture.componentInstance;
     await fixture.whenStable();

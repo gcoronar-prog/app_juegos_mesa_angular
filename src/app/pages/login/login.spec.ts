@@ -3,6 +3,8 @@ import { Login } from './login';
 import { provideRouter, Router } from '@angular/router';
 import { routes } from '../../app.routes';
 import { Auth } from '../../services/auth';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('Login', () => {
   let component: Login;
@@ -14,9 +16,18 @@ describe('Login', () => {
 
     await TestBed.configureTestingModule({
       imports: [Login],
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
+    TestBed.inject(Auth).usuarios.set([
+      {
+        id: 2,
+        usuario: 'cliente',
+        correo: 'cliente@calabozos.cl',
+        password: 'Cliente123!',
+        rol: 'cliente',
+      },
+    ]);
     fixture = TestBed.createComponent(Login);
     component = fixture.componentInstance;
     await fixture.whenStable();

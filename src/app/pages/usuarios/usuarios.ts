@@ -36,7 +36,7 @@ export class Usuarios {
    * @param u campo de usuario del sistema
    */
   cambioRol(u: Usuario) {
-    this.auth.guardarUsuario();
+    this.auth.guardarUsuario(u);
     this.mensaje = `Ahora ${u.usuario} tiene el rol de ${u.rol === 'admin' ? 'Administrador' : 'Cliente'}`;
   }
 
@@ -47,8 +47,7 @@ export class Usuarios {
    */
   eliminarUsuario(u: Usuario) {
     if (!confirm(`¿Eliminar usuario ${u.usuario}?`)) return;
-    this.auth.usuarios = this.auth.usuarios.filter((x) => x !== u);
-    this.auth.guardarUsuario();
+    this.auth.eliminarUsuario(u.id);
     this.mensaje = `Se eliminó al usuario ${u.usuario}`;
   }
 }

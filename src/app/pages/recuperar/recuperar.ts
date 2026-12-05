@@ -39,7 +39,7 @@ export class Recuperar {
   mensaje = '';
 
   /**
-   * variable booleana para verificar coincidencias en localStorage
+   * variable booleana para verificar coincidencias en la lista de usuarios
    */
   existe = false;
 
@@ -57,9 +57,9 @@ export class Recuperar {
     const buscar = this.c.correo.value.trim().toLowerCase();
     // valida que el correo exista en los registros
 
-    this.existe = this.auth.usuarios.some((u) => u.correo === buscar);
+    this.existe = this.auth.usuarios().some((u) => u.correo === buscar);
 
-    //envia el mensaje de recuperacion de contraseña si es que existe el correo registrado en localStorage
+    //envia el mensaje de recuperacion de contraseña si es que existe el correo registrado en la lista de usuarios
 
     this.mensaje = this.existe
       ? `Se envio un enlace para recuperar su contraseña a ${buscar}`
