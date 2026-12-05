@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, linkedSignal } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Producto } from '../../data/productos';
 import { Catalogo } from '../../services/catalogo';
@@ -24,7 +24,7 @@ export class Bodega {
   stockMinimo = 5;
 
   /** Copia del catálogo que se edita en la tabla; se guarda al presionar "Guardar stock". */
-  inventario = structuredClone(this.catalogo.lista());
+  inventario = linkedSignal(() => structuredClone(this.catalogo.lista()));
 
   /** Indica si el stock se guardó correctamente. */
   guardado = false;
@@ -48,7 +48,7 @@ export class Bodega {
    * Si id está vacío se crea un producto nuevo; si tiene valor, se modifica ese producto.
    */
   form = this.fb.nonNullable.group({
-    id: [''],
+    id: [0],
     nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(80)]],
     categoria: ['', Validators.required],
     precio: [0, [Validators.required, Validators.min(1), Validators.pattern(/^\d+$/)]],
@@ -75,20 +75,20 @@ export class Bodega {
    * @returns Los productos cuyo stock es menor o igual al stock mínimo.
    */
   pocasUnidades() {
-    return this.inventario.filter((p) => p.stock <= this.stockMinimo);
+    return this.inventario().filter((p) => p.stock <= this.stockMinimo);
   }
 
   /**
    * Guarda el stock editado en la tabla, si todos los valores son enteros y no negativos.
    */
   guardarStock() {
-    if (!this.inventario.every((p) => Number.isInteger(p.stock) && p.stock >= 0)) {
+    if (!this.inventario().every((p) => Number.isInteger(p.stock) && p.stock >= 0)) {
       this.error = 'El stock debe ser un número entero mayor o igual a 0.';
       this.guardado = false;
       return;
     }
     this.error = '';
-    this.catalogo.actualizar(structuredClone(this.inventario));
+    this.catalogo.actualizar(structuredClone(this.inventario()));
     this.guardado = true;
   }
 
@@ -130,12 +130,12 @@ export class Bodega {
     this.catalogo.guardar({
       ...anterior, // conserva precioAnterior y descuento al modificar
       ...d,
-      id: d.id || Date.now().toString(),
+      id: d.id || Date.now(),
       nombre: d.nombre.trim(),
       imagen: d.imagen.trim(),
       descripcion: d.descripcion.trim(),
     });
-    this.inventario = structuredClone(this.catalogo.lista());
+
     this.mensaje = `Producto ${d.nombre.trim()} ${anterior ? 'modificado' : 'creado'} correctamente.`;
     this.form.reset();
   }
@@ -147,7 +147,7 @@ export class Bodega {
   eliminar(p: Producto) {
     if (!confirm(`¿Eliminar el producto ${p.nombre}?`)) return;
     this.catalogo.eliminar(p.id);
-    this.inventario = structuredClone(this.catalogo.lista());
+
     if (this.c.id.value === p.id) this.form.reset();
     this.mensaje = `Producto ${p.nombre} eliminado.`;
   }

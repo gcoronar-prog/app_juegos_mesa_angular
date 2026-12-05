@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { Producto, PRODUCTOS } from '../../data/productos';
+import { Producto } from '../../data/productos';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { Compras } from '../../services/compras';
@@ -44,14 +44,14 @@ export class Categoria {
   /**
    * Id del producto recién agregado para mostrar el aviso
    */
-  agregado = signal('');
+  agregado = signal(0);
 
   /**
    * Se muestra si el producto esta agotado
    * @param id - identificador de los productos
    * @returns retorna true si el valor esta agotado
    */
-  productoAgotado(id: string) {
+  productoAgotado(id: number) {
     return this.compras.stockDisponible(id) === 0;
   }
 
@@ -73,6 +73,6 @@ export class Categoria {
     if (this.productoAgotado(produ.id)) return; //detiene la función si esta el producto agotado
     this.compras.agregarProducto(produ);
     this.agregado.set(produ.id);
-    setTimeout(() => this.agregado.set(''), 1000);
+    setTimeout(() => this.agregado.set(0), 1000);
   }
 }

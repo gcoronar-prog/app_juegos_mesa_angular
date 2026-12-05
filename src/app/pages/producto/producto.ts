@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, numberAttribute, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { Compras } from '../../services/compras';
@@ -27,7 +27,7 @@ export class Producto {
 
   /**
    * id - variable que obtiene los datos de la URL*/
-  id = input<string>();
+  id = input(undefined, { transform: numberAttribute });
 
   /** producto - variable que contiene los datos de los productos por su id*/
 

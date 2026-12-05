@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Carrito } from './carrito';
 import { provideRouter } from '@angular/router';
 import { routes } from '../../app.routes';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('Carrito', () => {
   let component: Carrito;
@@ -12,14 +14,12 @@ describe('Carrito', () => {
     sessionStorage.setItem('sesion', JSON.stringify({ usuario: 'cliente', rol: 'cliente' }));
     localStorage.setItem(
       'carrito_cliente',
-      JSON.stringify([
-        { id: 'booster-pokemon', nombre: 'Booster Pokémon', precio: 4990, cantidad: 1 },
-      ]),
+      JSON.stringify([{ id: 1, nombre: 'Booster Pokémon', precio: 4990, cantidad: 1 }]),
     );
 
     await TestBed.configureTestingModule({
       imports: [Carrito],
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Carrito);

@@ -3,6 +3,8 @@ import { Bodega } from './bodega';
 import { provideRouter } from '@angular/router';
 import { routes } from '../../app.routes';
 import { Catalogo } from '../../services/catalogo';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('Bodega', () => {
   let component: Bodega;
@@ -14,7 +16,7 @@ describe('Bodega', () => {
 
     await TestBed.configureTestingModule({
       imports: [Bodega],
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Bodega);
@@ -29,7 +31,7 @@ describe('Bodega', () => {
 
   it('Crea un producto nuevo con datos válidos', () => {
     component.form.setValue({
-      id: '',
+      id: 0,
       nombre: 'Catan',
       categoria: 'wargames',
       precio: 39990,
@@ -48,7 +50,7 @@ describe('Bodega', () => {
   it('No guarda un producto con precio inválido', () => {
     const antes = catalogo.lista().length;
     component.form.setValue({
-      id: '',
+      id: 0,
       nombre: 'Catan',
       categoria: 'wargames',
       precio: -10,

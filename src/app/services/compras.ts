@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Auth } from './auth';
-import { Producto, PRODUCTOS } from '../data/productos';
+import { Producto } from '../data/productos';
 import { Catalogo } from './catalogo';
 
 /**
@@ -8,7 +8,7 @@ import { Catalogo } from './catalogo';
  */
 export interface ItemCarrito {
   /** id del item del carro de compras */
-  id: string;
+  id: number;
   /** nombre del producto agregado */
   nombre: string;
   /** Precio del producto comprado */
@@ -117,7 +117,7 @@ export class Compras {
    * @param id Identificador del producto.
    * @returns Cantidad disponible o 0 si el producto no existe.
    */
-  stockDisponible(id: string): number {
+  stockDisponible(id: number): number {
     return this.catalogo.buscar(id)?.stock ?? 0;
   }
 

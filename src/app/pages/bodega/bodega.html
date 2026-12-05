@@ -128,7 +128,7 @@
         </tr>
       </thead>
       <tbody id="tablaBodega">
-        @for (prod of inventario; track prod.id) {
+        @for (prod of inventario(); track prod.id) {
           <tr>
             <td>{{ prod.nombre }}</td>
             <td>{{ prod.categoria }}</td>
