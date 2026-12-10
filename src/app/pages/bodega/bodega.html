@@ -1,8 +1,8 @@
 <main class="container">
   <h2>Mantenedor de productos</h2>
 
-  @if (mensaje) {
-    <div id="mensajeProducto" class="alert alert-success" role="status">{{ mensaje }}</div>
+  @if (mensaje()) {
+    <div id="mensajeProducto" class="alert alert-success" role="status">{{ mensaje() }}</div>
   }
 
   <div class="border border-dark rounded p-4 my-4 text-start">
@@ -139,7 +139,7 @@
                 min="0"
                 class="form-control"
                 [(ngModel)]="prod.stock"
-                (ngModelChange)="guardado = false"
+                (ngModelChange)="guardado.set(false)"
                 [attr.aria-label]="'Stock de ' + prod.nombre"
               />
             </td>
@@ -176,7 +176,7 @@
   @if (error) {
     <div id="errorStock" class="alert alert-danger" role="alert">{{ error }}</div>
   }
-  @if (guardado) {
+  @if (guardado()) {
     <div id="stockGuardado" class="alert alert-success" role="status">
       Stock guardado correctamente.
     </div>

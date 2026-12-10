@@ -1,6 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { Producto } from '../data/productos';
 import { JsonService } from '../json-service';
+import { defaultIfEmpty, forkJoin, tap } from 'rxjs';
 
 /**
  * @description
@@ -33,18 +34,20 @@ export class Catalogo {
    */
   guardar(producto: Producto) {
     const existe = this.lista().some((p) => p.id === producto.id);
-    this.lista.update((lista) =>
-      existe ? lista.map((p) => (p.id === producto.id ? producto : p)) : [...lista, producto],
-    );
     const peticion = existe ? this.api.editProducto(producto) : this.api.insertProducto(producto);
-    peticion.subscribe({ error: () => this.errorServer() });
+
+    return peticion.pipe(
+      tap((g) =>
+        this.lista.update((l) => (existe ? l.map((p) => (p.id === g.id ? g : p)) : [...l, g])),
+      ),
+    );
   }
 
   /** Funcion que elimina el producto mediante su id */
   eliminar(id: number) {
-    this.lista.update((lista) => lista.filter((p) => p.id !== id));
-
-    this.api.deleteProducto(id).subscribe({ error: () => this.errorServer() });
+    return this.api
+      .deleteProducto(id)
+      .pipe(tap(() => this.lista.update((lista) => lista.filter((p) => p.id !== id))));
   }
 
   /**Funcion que sirve para actualizar la lista de productos
@@ -54,13 +57,12 @@ export class Catalogo {
    */
   actualizar(lista: Producto[]) {
     const listado = this.lista();
-    this.lista.set(lista);
-    for (const p of lista) {
-      const existe = listado.find((a) => a.id === p.id);
-      if (JSON.stringify(existe) !== JSON.stringify(p)) {
-        this.api.editProducto(p).subscribe({ error: () => this.errorServer() });
-      }
-    }
+    const cambio = lista.filter(
+      (p) => JSON.stringify(listado.find((a) => a.id === p.id)) !== JSON.stringify(p),
+    );
+    return forkJoin(cambio.map((p) => this.api.editProducto(p))).pipe(
+      tap(() => this.lista.set(lista)),
+    );
   }
   /**
    * FUncion que muestra un mensaje en caso de error de conexion con el servidor

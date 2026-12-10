@@ -1,4 +1,4 @@
-import { Component, inject, linkedSignal } from '@angular/core';
+import { Component, inject, linkedSignal, signal } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Producto } from '../../data/productos';
 import { Catalogo } from '../../services/catalogo';
@@ -27,13 +27,13 @@ export class Bodega {
   inventario = linkedSignal(() => structuredClone(this.catalogo.lista()));
 
   /** Indica si el stock se guardó correctamente. */
-  guardado = false;
+  guardado = signal(false);
 
   /** Mensaje de error cuando algún stock no es válido. */
   error = '';
 
   /** Mensaje de confirmación al crear, modificar o eliminar un producto. */
-  mensaje = '';
+  mensaje = signal('');
 
   /** Categorías disponibles para el selector del formulario. */
   categorias = [
@@ -84,12 +84,14 @@ export class Bodega {
   guardarStock() {
     if (!this.inventario().every((p) => Number.isInteger(p.stock) && p.stock >= 0)) {
       this.error = 'El stock debe ser un número entero mayor o igual a 0.';
-      this.guardado = false;
+      this.guardado.set(false);
       return;
     }
     this.error = '';
-    this.catalogo.actualizar(structuredClone(this.inventario()));
-    this.guardado = true;
+    this.catalogo.actualizar(structuredClone(this.inventario())).subscribe({
+      next: () => this.guardado.set(true),
+      error: () => alert('No se pudo conectar con el servidor. El stock no se ha guardado'),
+    });
   }
 
   /**
@@ -106,7 +108,7 @@ export class Bodega {
       imagen: p.imagen,
       descripcion: p.descripcion,
     });
-    this.mensaje = '';
+    this.mensaje.set('');
   }
 
   /**
@@ -127,17 +129,24 @@ export class Bodega {
     }
     const d = this.form.getRawValue();
     const anterior = this.catalogo.buscar(d.id);
-    this.catalogo.guardar({
-      ...anterior, // conserva precioAnterior y descuento al modificar
-      ...d,
-      id: d.id || Math.max(0, ...this.catalogo.lista().map((p) => p.id)) + 1, // si no se asigna id el sistema genera la id correlativa
-      nombre: d.nombre.trim(),
-      imagen: d.imagen.trim(),
-      descripcion: d.descripcion.trim(),
-    });
-
-    this.mensaje = `Producto ${d.nombre.trim()} ${anterior ? 'modificado' : 'creado'} correctamente.`;
-    this.form.reset();
+    this.catalogo
+      .guardar({
+        ...anterior, // conserva precioAnterior y descuento al modificar
+        ...d,
+        id: d.id || Math.max(0, ...this.catalogo.lista().map((p) => p.id)) + 1, // si no se asigna id el sistema genera la id correlativa
+        nombre: d.nombre.trim(),
+        imagen: d.imagen.trim(),
+        descripcion: d.descripcion.trim(),
+      })
+      .subscribe({
+        next: () => {
+          this.mensaje.set(
+            `Producto ${d.nombre.trim()} ${anterior ? 'modificado' : 'creado'} correctamente`,
+          );
+          this.form.reset();
+        },
+        error: () => alert('No se pudo conectar con el servidor. El producto no se guardó'),
+      });
   }
 
   /**
@@ -145,10 +154,12 @@ export class Bodega {
    * @param p Producto que se quiere eliminar.
    */
   eliminar(p: Producto) {
-    if (!confirm(`¿Eliminar el producto ${p.nombre}?`)) return;
-    this.catalogo.eliminar(p.id);
-
-    if (this.c.id.value === p.id) this.form.reset();
-    this.mensaje = `Producto ${p.nombre} eliminado.`;
+    this.catalogo.eliminar(p.id).subscribe({
+      next: () => {
+        if (this.c.id.value === p.id) this.form.reset();
+        this.mensaje.set(`Producto ${p.nombre} eliminado`);
+      },
+      error: () => alert('No se pudo conectar con el servidor. El producto no se pudo eliminar'),
+    });
   }
 }
