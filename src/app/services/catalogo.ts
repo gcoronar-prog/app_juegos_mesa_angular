@@ -29,7 +29,7 @@ export class Catalogo {
     return this.lista().find((p) => p.id === id);
   }
 
-  /** Funcion para agregar un producto nuevo
+  /** Funcion para agregar y modificar un producto
    * @param producto Campo del producto a guardar
    */
   guardar(producto: Producto) {
@@ -53,7 +53,7 @@ export class Catalogo {
   /**Funcion que sirve para actualizar la lista de productos
    * se almacenan en base de datos simulada con JSON-server
    * @param lista - lista de productos a actualizar
-   * @returns void
+   * @returns Observable
    */
   actualizar(lista: Producto[]) {
     const listado = this.lista();
@@ -61,11 +61,12 @@ export class Catalogo {
       (p) => JSON.stringify(listado.find((a) => a.id === p.id)) !== JSON.stringify(p),
     );
     return forkJoin(cambio.map((p) => this.api.editProducto(p))).pipe(
+      defaultIfEmpty([]),
       tap(() => this.lista.set(lista)),
     );
   }
   /**
-   * FUncion que muestra un mensaje en caso de error de conexion con el servidor
+   * Función que muestra un mensaje en caso de error de conexion con el servidor
    */
   private errorServer() {
     alert('Error al conectar con el servidor');

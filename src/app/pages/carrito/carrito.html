@@ -1,6 +1,6 @@
 <main class="container">
   <h2>Carrito de compras</h2>
-  @if (pagado) {
+  @if (pagado()) {
     <div id="alertaCompra" class="alert alert-info" role="status">Pago realizado con éxito</div>
   }
   @if (carrito.length === 0) {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Compras, ItemCarrito } from '../../services/compras';
 
@@ -28,7 +28,7 @@ export class Carrito {
   /**
    * Indica que se realizo la compra, muestra el mensaje de pago exitoso
    */
-  pagado = false;
+  pagado = signal(false);
 
   /**
    * Calcula el total a pagar del carrito.
@@ -87,8 +87,13 @@ export class Carrito {
    * utiliza el servicio de compras y finaliza la compra de los productos
    */
   agregarCompra() {
-    if (!this.compras.realizarCompra(this.carrito, this.montoTotal())) return;
-    this.carrito = [];
-    this.pagado = true;
+    this.compras.realizarCompra(this.carrito, this.montoTotal()).subscribe({
+      next: (ok) => {
+        if (!ok) return;
+        this.carrito = [];
+        this.pagado.set(true);
+      },
+      error: () => alert('No se pudo conectar con el servidor. La compra no pudo realizarse'),
+    });
   }
 }

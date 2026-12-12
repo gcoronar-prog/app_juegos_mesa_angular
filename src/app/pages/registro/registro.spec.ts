@@ -57,8 +57,8 @@ describe('Registro', () => {
       fechaNacimiento: '1990-10-05',
       usuario: 'jsoto',
       correo: 'jose@calabozos.cl',
-      password: 'Clave123',
-      repetir: 'Clave123',
+      password: 'Clave123!',
+      repetir: 'Clave123!',
       direccion: '',
     });
     expect(component.form.valid).toBeTrue();

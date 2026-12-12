@@ -154,6 +154,7 @@ export class Bodega {
    * @param p Producto que se quiere eliminar.
    */
   eliminar(p: Producto) {
+    if (!confirm(`¿Eliminar el producto ${p.nombre}?`)) return;
     this.catalogo.eliminar(p.id).subscribe({
       next: () => {
         if (this.c.id.value === p.id) this.form.reset();

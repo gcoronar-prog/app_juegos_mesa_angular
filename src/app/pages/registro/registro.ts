@@ -75,7 +75,7 @@ export class Registro {
           Validators.required,
           Validators.minLength(6),
           Validators.maxLength(18),
-          Validators.pattern(/^(?=.*\d)(?=.*\p{Lu}).+$/u),
+          Validators.pattern(/^(?=.*\d)(?=.*\p{Lu})(?=.*[^\p{L}\d\s]).+$/u),
         ],
       ],
       repetir: ['', Validators.required],

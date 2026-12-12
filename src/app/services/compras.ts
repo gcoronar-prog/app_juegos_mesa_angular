@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Auth } from './auth';
 import { Producto } from '../data/productos';
 import { Catalogo } from './catalogo';
+import { map, of } from 'rxjs';
 
 /**
  * Interface de los productos que se almacenaran en el carrito
@@ -86,18 +87,24 @@ export class Compras {
    * Funcion para realizar la compra de los productos del carro de compras
    * @param carrito campo con productos del carro de compra
    * @param total valor total de la compra
-   * @returns true si la compra se realizó con exito. Marca false si un producto no tiene stock suficiente
+   * @returns Observable con true si la compra se realizó, false si falta stock
    */
-  realizarCompra(carrito: ItemCarrito[], total: number): boolean {
-    if (carrito.some((i) => i.cantidad > this.stockDisponible(i.id))) return false;
-    // los datos de la compra se guardan en el historial de compras del usuario
-    const historial = this.getHistorial();
-    historial.push({ fecha: new Date().toLocaleDateString('es-CL'), productos: carrito, total });
-    localStorage.setItem(this.claveUsuario('historial'), JSON.stringify(historial));
-    this.quitarStock(carrito);
-    this.guardarCarrito([]);
+  realizarCompra(carrito: ItemCarrito[], total: number) {
+    if (carrito.some((i) => i.cantidad > this.stockDisponible(i.id))) return of(false);
 
-    return true;
+    return this.quitarStock(carrito).pipe(
+      map(() => {
+        const historial = this.getHistorial();
+        historial.push({
+          fecha: new Date().toLocaleDateString('es-CL'),
+          productos: carrito,
+          total,
+        });
+        localStorage.setItem(this.claveUsuario('historial'), JSON.stringify(historial));
+        this.guardarCarrito([]);
+        return true;
+      }),
+    );
   }
 
   /**
@@ -105,7 +112,7 @@ export class Compras {
    * @param carrito campo con los datos de los Productos del carro de compras
    */
   private quitarStock(carrito: ItemCarrito[]) {
-    this.catalogo.actualizar(
+    return this.catalogo.actualizar(
       this.catalogo.lista().map((p) => {
         const item = carrito.find((i) => i.id === p.id);
         return item ? { ...p, stock: Math.max(0, p.stock - item.cantidad) } : p;
