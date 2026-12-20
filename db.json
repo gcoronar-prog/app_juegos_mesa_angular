@@ -16,17 +16,21 @@
       "usuario": "cliente",
       "correo": "cliente@calabozos.cl",
       "password": "Cliente123!",
-      "rol": "cliente"
+      "rol": "cliente",
+      "nombre": "cliente",
+      "apellido": "clientes",
+      "fechaNacimiento": "1988-06-08",
+      "direccion": ""
     },
     {
       "usuario": "gcorona",
       "correo": "gcorona@calabozos.cl",
-      "password": "User123!",
-      "nombre": "Gabriel",
+      "password": "Gcorona123!",
+      "nombre": "Gabriel Horacio",
       "apellido": "Corona Rivas",
-      "fechaNacimiento": "1990-04-26",
-      "direccion": "",
-      "rol": "admin",
+      "fechaNacimiento": "1997-02-05",
+      "direccion": "asdfwae",
+      "rol": "cliente",
       "id": 3
     }
   ],
@@ -40,7 +44,7 @@
       "descuento": 15,
       "imagen": "img/booster-pokemon-tcg.png",
       "descripcion": "Cada sobre de Pokémon Sword and Shield Lost Origin en Español contiene: 10 Cartas TCG Pokémon y un código para el juego on line.",
-      "stock": 7
+      "stock": 5
     },
     {
       "id": 2,
@@ -109,7 +113,7 @@
       "descuento": 15,
       "imagen": "img/pathfinder-reglas.jpg",
       "descripcion": "Pathfinder dispondrá de una extensa línea de suplementos, especialmente módulos y campañas de aventuras ambientados en el fantástico mundo de Golarion.",
-      "stock": 10
+      "stock": 9
     },
     {
       "id": 9,
@@ -118,7 +122,7 @@
       "precio": 42990,
       "imagen": "img/dragongane-caja.jpg",
       "descripcion": "Al principio de los tiempos el universo estaba gobernado por dragones y demonios. Eran las fuerzas primordiales opuestas de las que nació la materia primitiva que dio sentido al mundo. Ley y orden contra caos y locura. Dragones contra demonios.Dragonbane es un juego de rol clásico lleno de fantasía, magia y misterios. Está diseñado desde cero para ofrecer aventuras rápidas, emocionantes y muy fáciles de dirigir, con muy poco tiempo de preparación. Dragonbane es un juego donde hay espacio tanto para las risas como para combates brutales que pongan a prueba a los aventureros más experimentados.",
-      "stock": 10
+      "stock": 5
     },
     {
       "id": 10,
@@ -138,7 +142,7 @@
       "descuento": 15,
       "imagen": "img/kill-team-starter-set-espanol-citadel.jpg",
       "descripcion": "Este set de inicio incluye todo lo que necesitan dos jugadores para dar sus primeros pasos en Kill Team. Contiene dos equipos de exterminio completos: los Marines Espaciales sobrehumanos de los Ángeles de la Muerte y sus homólogos corruptos, los inmundos Marines de la Plaga de la Guardia de la Muerte. Además, con todas las demás herramientas y accesorios que necesitas, y una serie de escenarios introductorios, puedes familiarizarte con los conceptos básicos de las batallas tácticas a la velocidad del rayo.",
-      "stock": 4
+      "stock": 6
     },
     {
       "id": 13,
